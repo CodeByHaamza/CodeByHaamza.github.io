@@ -5,8 +5,10 @@
 // sous /projects sans toucher a une seule commande.
 
 import {
-  A_PROPOS, GOUTS, LIENS, PILE, PROJETS, type Langue,
+  A_PROPOS, GOUTS, LIENS, PILE, type Langue, type Projet,
 } from "./contenu/donnees";
+import { ENTREPRISES } from "./contenu/parcours";
+import { PROJETS } from "./contenu/projets";
 
 /** Un morceau de sortie : du texte colore, une image, ou un lien. */
 export type Bloc =
@@ -33,7 +35,16 @@ function pave(titre: string, lignes: string[]): Bloc[] {
   return [t(titre, "titre"), t(""), ...lignes.map((l) => t(l))];
 }
 
-function etudeDeCas(p: (typeof PROJETS)[number], l: Langue): Bloc[] {
+/** Les liens d'un projet : certains depots sont prives, donc sans code. */
+function liensDe(p: Projet): Bloc[] {
+  const out: Bloc[] = [];
+  if (p.code) out.push({ type: "lien", texte: "code  " + p.code, url: p.code });
+  if (p.demo) out.push({ type: "lien", texte: "demo  " + p.demo, url: p.demo });
+  for (const x of p.liens ?? []) out.push({ type: "lien", texte: "lien  " + x.url, url: x.url });
+  return out.length ? out : [t("depot prive", "sourdine")];
+}
+
+function etudeDeCas(p: Projet, l: Langue): Bloc[] {
   const enTete: Record<Langue, string[]> = {
     fr: ["LE PROBLEME", "L'APPROCHE", "LE PLUS DUR", "LA PREUVE"],
     en: ["THE PROBLEM", "THE APPROACH", "THE HARD PART", "THE PROOF"],
@@ -54,8 +65,11 @@ function etudeDeCas(p: (typeof PROJETS)[number], l: Langue): Bloc[] {
     out.push({ type: "image", src: img.src, alt: img.legende[l],
                legende: img.legende[l] });
   }
-  out.push({ type: "lien", texte: "code  " + p.url, url: p.url });
-  if (p.demo) out.push({ type: "lien", texte: "demo  " + p.demo, url: p.demo });
+  if (p.role) {
+    out.push(t(l === "fr" ? "MA PART" : "MY PART", "section-t"));
+    out.push(...decouper(p.role[l], 74).map((x) => t(x)), t(""));
+  }
+  out.push(...liensDe(p));
   return out;
 }
 
@@ -91,13 +105,8 @@ export function construire(): Noeud {
         nom: "links.txt",
         dossier: false,
         taille: 128,
-        url: p.demo ?? p.url,
-        lire: () => [
-          { type: "lien", texte: "code  " + p.url, url: p.url },
-          ...(p.demo
-            ? [{ type: "lien" as const, texte: "demo  " + p.demo, url: p.demo }]
-            : []),
-        ],
+        url: p.demo ?? p.code ?? p.liens?.[0]?.url,
+        lire: () => liensDe(p),
       },
     ],
   }));
@@ -116,10 +125,10 @@ export function construire(): Noeud {
         nom: "stack.txt",
         dossier: false,
         taille: 768,
-        lire: () => [
+        lire: (l) => [
           t("stack", "titre"), t(""),
           ...PILE.map((c) =>
-            t(c.cat.padEnd(15) + c.items.join(" · "))),
+            t(c.cat[l].padEnd(20) + c.items.join(" · "))),
         ],
       },
       {
@@ -137,6 +146,24 @@ export function construire(): Noeud {
       },
       { nom: "projects", dossier: true, enfants: projets },
       {
+        nom: "work",
+        dossier: true,
+        enfants: ENTREPRISES.map((e) => ({
+          nom: `${e.id}.txt`,
+          dossier: false,
+          taille: 1024,
+          lire: (l: Langue) => [
+            t(e.nom, "titre"),
+            t(e.periode[l] + "   " + e.poste[l], "sourdine"), t(""),
+            ...decouper(e.intro[l], 74).map((x) => t(x)), t(""),
+            ...e.points.flatMap((x) => [
+              t(x.titre[l], "section-t"),
+              ...decouper(x.texte[l], 74).map((y) => t(y)), t(""),
+            ]),
+          ],
+        })),
+      },
+      {
         nom: "fun",
         dossier: true,
         enfants: [
@@ -153,7 +180,7 @@ export function construire(): Noeud {
             lire: (l) => [
               {
                 type: "image",
-                src: "img/tusk.gif",
+                src: "/img/tusk.gif",
                 alt: "Tusk, Steel Ball Run",
                 legende: l === "fr"
                   ? "TUSK ACT 4 — Steel Ball Run, la meilleure partie. Pas de debat."

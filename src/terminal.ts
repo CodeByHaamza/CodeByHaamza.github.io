@@ -6,7 +6,8 @@
 
 import { construire, decouper, normaliser, resoudre, type Bloc, type Noeud }
   from "./fs";
-import { LIENS, PROJETS, type Langue } from "./contenu/donnees";
+import { LIENS, type Langue } from "./contenu/donnees";
+import { PROJETS } from "./contenu/projets";
 import stats from "../data/github.json";
 
 const t = (texte: string, classe?: string): Bloc =>
@@ -141,8 +142,8 @@ const CMD: Record<string, Commande> = {
   open: (args, e) => {
     const nom = (args[0] ?? "").replace(/\/$/, "");
     const p = PROJETS.find((x) => x.id === nom || x.nom.toLowerCase() === nom);
-    const url = p ? (p.demo ?? p.url)
-      : LIENS.find((x) => x.nom === nom)?.url;
+    const url = p ? (p.demo ?? p.code ?? p.liens?.[0]?.url)
+      : LIENS.find((x) => x.nom.toLowerCase() === nom)?.url;
     if (!url) {
       return [t(e.langue === "fr"
         ? `open : « ${nom} » ne mene nulle part. Essaie « ls /projects ».`

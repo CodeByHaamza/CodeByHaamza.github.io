@@ -1,20 +1,33 @@
 // Le routeur et le montage.
 //
 // Vraies URL (/projets/kagami) et non des fragments : c'est ce qu'on attend
-// d'un site, c'est partageable et indexable. GitHub Pages sert 404.html
-// pour tout chemin inconnu ; le workflow en fait une copie d'index.html,
-// donc l'application demarre quelle que soit l'adresse ouverte.
+// d'un site, c'est partageable et indexable. Le build ecrit un fichier par
+// adresse (outils/routes.mjs), et 404.html pour tout le reste.
 
-import "@fontsource-variable/inter";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/700.css";
-import "./style.css";
+import "@fontsource-variable/bricolage-grotesque/standard.css";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/martian-mono/standard.css";
+import "@fontsource-variable/baloo-2";
+import "@fontsource-variable/pixelify-sans";
+import "@fontsource/anton/latin.css";
+import "@fontsource/bungee/latin.css";
+import "@fontsource/vt323/latin.css";
+import "@fontsource/shippori-mincho/latin-500.css";
+import "@fontsource/shippori-mincho/latin-800.css";
+import "./styles/base.css";
+import "./styles/pages.css";
+import "./styles/univers.css";
+import "./styles/signatures.css";
+import "./styles/entreprises.css";
+import "./styles/terminal.css";
 
-import {
-  pageAPropos, pageAccueil, pageContact, pageProjet, pageProjets,
-} from "./pages";
-import { barreNav, brancherRevelations, el, pied } from "./ui";
+import { pageAccueil } from "./pages/accueil";
+import { pageContact, pageEquipes, pageMoi, pageProjets } from "./pages/simples";
+import { pageEntreprise, pageParcours } from "./pages/parcours";
+import { pageProjet } from "./pages/projet";
+import { barreNav, brancherRevelations, calme, el, lien, nettoyer, pied } from "./ui";
 import { monterTerminal } from "./vue-terminal";
+import { REDIRECTIONS, routePour } from "./contenu/routes";
 import type { Langue } from "./contenu/donnees";
 
 const app = document.getElementById("app") as HTMLDivElement;
@@ -29,57 +42,58 @@ function langueInitiale(): Langue {
 let langue: Langue = langueInitiale();
 let demonterTerminal: (() => void) | null = null;
 
-const TITRES: Record<string, Record<Langue, string>> = {
-  "/": { fr: "Hamza Karrouchi", en: "Hamza Karrouchi" },
-  "/projets": { fr: "Projets", en: "Work" },
-  "/a-propos": { fr: "À propos", en: "About" },
-  "/contact": { fr: "Contact", en: "Contact" },
-};
-
 /** Retire la barre oblique finale, sauf pour la racine.
  *
  * GitHub Pages redirige /projets vers /projets/ : les adresses de type
  * dossier prennent une barre finale. Sans cette normalisation, le routeur
- * ne reconnaissait plus la page et affichait sa propre 404 a quelqu'un qui
- * avait pourtant tape la bonne adresse. */
+ * ne reconnaitrait plus la page. */
 function normaliserChemin(c: string): string {
   const n = c.replace(/\/+$/, "");
   return n === "" ? "/" : n;
 }
 
+function introuvable(l: Langue): HTMLElement {
+  const s = el("section", "section page-simple");
+  s.append(
+    el("h1", "titre-page", l === "fr" ? "Cette page n'existe pas" : "This page does not exist"),
+    el("p", "intro", l === "fr"
+      ? "Le lien est peut-être ancien. Les projets, eux, sont toujours là."
+      : "The link may be an old one. The projects are still here."),
+    lien("/projets", l === "fr" ? "Voir les projets" : "See the projects", "btn btn-plein"));
+  return s;
+}
+
 function contenuPour(chemin: string, l: Langue): HTMLElement {
+  const [, rubrique = "", id = ""] = chemin.split("/");
   if (chemin === "/") return pageAccueil(l);
   if (chemin === "/projets") return pageProjets(l);
-  if (chemin.startsWith("/projets/")) {
-    const p = pageProjet(chemin.slice("/projets/".length), l);
-    if (p) return p;
-  }
-  if (chemin === "/a-propos") return pageAPropos(l);
+  if (chemin === "/parcours") return pageParcours(l);
+  if (chemin === "/equipes") return pageEquipes(l);
+  if (chemin === "/moi") return pageMoi(l);
   if (chemin === "/contact") return pageContact(l);
+  if (rubrique === "projets") return pageProjet(id, l) ?? introuvable(l);
+  if (rubrique === "parcours") return pageEntreprise(id, l) ?? introuvable(l);
+  return introuvable(l);
+}
 
-  const f = document.createElement("div");
-  const s = el("section", "section section-haut");
-  s.append(el("p", "surtitre", "404"));
-  s.append(el("h1", undefined,
-    l === "fr" ? "Cette page n'existe pas." : "This page does not exist."));
-  const a = el("a", "btn", l === "fr" ? "Retour à l'accueil" : "Back home");
-  a.href = "/";
-  s.append(a);
-  f.append(s);
-  return f;
+/** L'univers habille le corps entier : en-tete et pied compris. */
+function universPour(chemin: string): string {
+  const [, rubrique, id] = chemin.split("/");
+  return id && (rubrique === "projets" || rubrique === "parcours") ? id : "base";
 }
 
 function quitterTerminal(): void {
   demonterTerminal?.();
   demonterTerminal = null;
-  document.body.dataset.vue = "site";
   rendre(location.pathname, false);
 }
 
 function entrerTerminal(): void {
   if (demonterTerminal) return;
+  nettoyer();
   app.replaceChildren();
   document.body.dataset.vue = "terminal";
+  document.body.dataset.univers = "base";
   demonterTerminal = monterTerminal(app, langue, quitterTerminal, (n) => {
     langue = n;
     localStorage.setItem(CLE_LANGUE, n);
@@ -88,48 +102,52 @@ function entrerTerminal(): void {
 }
 
 function rendre(brut: string, defiler = true): void {
-  const chemin = normaliserChemin(brut);
+  let chemin = normaliserChemin(brut);
+  const vers = REDIRECTIONS[chemin];
+  if (vers) {
+    history.replaceState(null, "", vers);
+    chemin = vers;
+  }
   demonterTerminal?.();
   demonterTerminal = null;
-  document.body.dataset.vue = "site";
+  nettoyer();
 
-  const titre = TITRES[chemin];
-  document.title = titre
-    ? (chemin === "/" ? titre[langue]
-       : `${titre[langue]} — Hamza Karrouchi`)
-    : "Hamza Karrouchi";
+  document.body.dataset.vue = "site";
+  document.body.dataset.univers = universPour(chemin);
+  const route = routePour(chemin);
+  document.title = !route ? "Hamza Karrouchi"
+    : chemin === "/" ? route.titre[langue]
+      : `${route.titre[langue]} · Hamza Karrouchi`;
   document.documentElement.lang = langue;
 
-  const page = el("div", "page");
-  page.append(barreNav(chemin, langue, changerLangue, entrerTerminal));
   const principal = el("main", "principal");
   principal.id = "contenu";
+  principal.tabIndex = -1;
   principal.append(contenuPour(chemin, langue));
-  page.append(principal);
-  page.append(pied(langue));
 
+  const page = el("div", "page");
+  page.append(barreNav(chemin, langue, changerLangue, entrerTerminal), principal, pied(langue));
   app.replaceChildren(page);
   brancherRevelations(page);
-  // Laisse un souffle avant d'animer l'entree, sinon la transition est
-  // avalee par le premier rendu.
-  requestAnimationFrame(() => page.classList.add("entree"));
-  if (defiler) window.scrollTo({ top: 0 });
+  if (defiler) window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function changerLangue(n: Langue): void {
   langue = n;
   localStorage.setItem(CLE_LANGUE, n);
-  if (demonterTerminal) {
-    entrerTerminal();
-  } else {
-    rendre(location.pathname, false);
-  }
+  rendre(location.pathname, false);
 }
 
 function naviguer(href: string): void {
   if (normaliserChemin(href) === normaliserChemin(location.pathname)) return;
   history.pushState(null, "", href);
-  rendre(href);
+  const aller = () => {
+    rendre(href);
+    // Le lecteur d'ecran et le clavier repartent du contenu.
+    document.getElementById("contenu")?.focus({ preventScroll: true });
+  };
+  if (!document.startViewTransition || calme()) aller();
+  else document.startViewTransition(aller);
 }
 
 // Interception des liens internes : un clic ne doit pas recharger la page.
@@ -137,7 +155,7 @@ document.addEventListener("click", (ev) => {
   const a = (ev.target as HTMLElement | null)?.closest("a");
   if (!a) return;
   const href = a.getAttribute("href") ?? "";
-  if (!href.startsWith("/") || a.target === "_blank") return;
+  if (!href.startsWith("/") || a.target === "_blank" || a.hasAttribute("download")) return;
   if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
   ev.preventDefault();
   naviguer(href);
@@ -160,5 +178,5 @@ document.addEventListener("keydown", (ev) => {
 
 // Une adresse #terminal ou une commande en fragment ouvre directement le
 // terminal : les liens profonds d'avant continuent de marcher.
-if (location.hash.length > 1) entrerTerminal();
+if (location.hash.length > 1 && location.hash !== "#contenu") entrerTerminal();
 else rendre(location.pathname, false);

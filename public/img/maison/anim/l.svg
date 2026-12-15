@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 180" role="img" aria-label="L — Livres et Romans">
+  <rect width="800" height="180" fill="#0c0d10"/>
+  <path d="M0 30H800M0 60H800M0 90H800M0 120H800M0 150H800" stroke="#dfe5f0" stroke-opacity=".06"/>
+  <text x="64" y="132" font-family="Georgia, 'Times New Roman', serif" font-size="112" font-weight="700" fill="#dfe5f0">L</text>
+  <text x="176" y="88" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#edeae0" letter-spacing="3">LIVRES &amp; ROMANS</text>
+  <text x="176" y="122" font-family="monospace" font-size="14" fill="#949dad" letter-spacing="2">DEATH NOTE · ARCHIVES &amp; DÉDUCTIONS</text>
+  <line x1="176" y1="100" x2="540" y2="100" stroke="#b83232" stroke-width="2"/>
+</svg>

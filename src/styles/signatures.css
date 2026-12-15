@@ -1,0 +1,229 @@
+/* Les pieces animees de chaque univers. */
+
+/* ------------------------------------------------- PersonaDLE */
+.jeu-legende { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 14px; color: var(--doux); font-size: 15.5px; }
+.jeu-legende span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; transform: skewX(-9deg); background: var(--case); }
+.juste { --case: #14803c; }
+.proche { --case: #c77700; }
+.faux { --case: #a3101c; }
+.jeu-etat { min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 8px; font-size: 19px; font-weight: 600; }
+.jeu-table { display: grid; gap: 5px; margin-bottom: 18px; }
+.jeu-ligne { display: grid; grid-template-columns: 1.4fr 1.1fr .7fr 1.3fr 1.5fr; gap: 5px; }
+.jeu-titres { color: var(--doux); font-size: 14px; }
+.jeu-titres span { padding: 0 10px; }
+.jeu-case { display: grid; grid-auto-flow: column; place-content: center; gap: 6px; min-height: 58px; padding: 8px 10px; background: var(--case); color: #fff; font-weight: 600; font-size: 15px; line-height: 1.2; text-align: center; animation: retourne .45s calc(var(--i) * 110ms) var(--doux-depart) backwards; }
+@keyframes retourne { from { transform: rotateX(90deg); } }
+.jeu-choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.jeu-nom { padding: 9px 14px; border: 0; background: #fff; color: #0d0405; font-weight: 600; font-size: 15.5px; cursor: pointer; transform: skewX(-9deg); transition: background .15s, color .15s; }
+.jeu-nom:hover:not(:disabled) { background: var(--accent); color: #fff; }
+.jeu-nom:disabled { background: #3a2022; color: #b8989b; cursor: default; }
+.persona-planche { display: grid; gap: 22px 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+@media (max-width: 620px) { .persona-planche { grid-template-columns: 1fr 1fr; } }
+.persona-planche img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; clip-path: polygon(0 0, 100% 3%, 98.5% 100%, 1.5% 97%); }
+.persona-planche figcaption { font: 400 21px/1 Anton, Impact, sans-serif; color: var(--texte) !important; }
+@media (max-width: 620px) {
+  .jeu-titres { display: none; }
+  .jeu-ligne { grid-template-columns: repeat(6, 1fr); }
+  .jeu-case { grid-column: span 2; min-height: 46px; font-size: 13.5px; }
+  .jeu-case:nth-child(1) { grid-column: span 6; }
+  .jeu-case:nth-child(2), .jeu-case:nth-child(3) { grid-column: span 3; }
+  .jeu-case:nth-child(4), .jeu-case:nth-child(5) { grid-column: span 3; }
+  .jeu-essai { margin-bottom: 8px; }
+}
+
+/* ---------------------------------------------------- Grimoire */
+.aa-cadre { position: relative; aspect-ratio: var(--ratio); max-width: 1120px; margin-inline: auto; overflow: hidden; background: #000; user-select: none; }
+.aa-cadre img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aa-fr { clip-path: inset(0 0 0 var(--coupe)); }
+.aa-trait { position: absolute; inset: 0 auto 0 var(--coupe); width: 4px; margin-left: -2px; background: #f4e9d4; pointer-events: none; }
+.aa-trait::after { content: "↔"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 50px; height: 50px; transform: translate(-50%, -50%); border-radius: 50%; background: #f4e9d4; color: #100c0a; font: 700 23px/1 var(--corps-font); }
+.aa-curseur { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.aa-curseur:focus-visible ~ .aa-langue { outline: 3px solid var(--accent-clair); }
+.aa-langue { position: absolute; top: 14px; padding: 4px 12px; background: rgba(16, 12, 10, .82); color: #f4e9d4; font-weight: 600; font-size: 14.5px; pointer-events: none; }
+.aa-gauche { left: 14px; }
+.aa-droite { right: 14px; }
+.aa-onglets { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; max-width: 1120px; margin: 16px auto 0; }
+.aa-onglet { padding: 8px 2px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--doux); cursor: pointer; }
+.aa-onglet:hover { color: var(--texte); }
+.aa-onglet[aria-pressed="true"] { border-color: var(--accent-clair); color: var(--texte); }
+.grimoire-jeux { display: grid; margin-bottom: 40px; }
+.grimoire-jeux a { display: grid; gap: 2px 30px; padding: 20px 0; border-top: 1px solid var(--bord); }
+.grimoire-jeux strong { font: 800 clamp(22px, 2.6vw, 34px)/1.15 "Shippori Mincho", serif; }
+.grimoire-jeux span { align-self: center; color: var(--doux); }
+.grimoire-jeux a:hover strong { color: var(--accent-clair); }
+@media (min-width: 800px) { .grimoire-jeux a { grid-template-columns: 1fr 1fr; } }
+.grimoire-accents img { width: 100%; }
+
+/* ------------------------------------------------------ Maison */
+.maison-scene { background: #000; }
+.banniere-perso { width: 100%; }
+.maison-scene .banniere-perso { animation: allume .35s steps(4); }
+@keyframes allume { from { opacity: 0; transform: translateX(-18px); } }
+.maison-role { min-height: 3.2em; padding: 16px 0; font-size: clamp(18px, 1.8vw, 23px); line-height: 1.4; }
+.maison-mur { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 5px; }
+@media (min-width: 900px) { .maison-mur { grid-template-columns: repeat(12, 1fr); } }
+.maison-visage { padding: 0; border: 4px solid transparent; background: none; cursor: pointer; }
+.maison-visage img { width: 100%; filter: grayscale(1) contrast(1.05); transition: filter .2s; }
+.maison-visage:hover img, .maison-visage[aria-pressed="true"] img { filter: none; }
+.maison-visage[aria-pressed="true"] { border-color: var(--accent); }
+.maison-flux { display: grid; gap: 4px; margin-bottom: 44px; counter-reset: etape; }
+@media (min-width: 900px) { .maison-flux { grid-template-columns: repeat(4, 1fr); } }
+.maison-flux li { position: relative; display: grid; align-content: start; gap: 8px; padding: 22px; background: var(--fond-2); }
+.maison-flux strong { font: 800 18px/1.25 "Martian Mono Variable", monospace; font-stretch: 80%; letter-spacing: -.03em; }
+.maison-flux span { color: var(--doux); line-height: 1.5; }
+.maison-flux li::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; animation: relais 6s infinite; }
+.maison-flux li:nth-child(2)::after { animation-delay: 1s; }
+.maison-flux li:nth-child(3)::after { animation-delay: 2s; }
+.maison-flux li:nth-child(4)::after { animation-delay: 3s; }
+@keyframes relais { 0% { transform: scaleX(0); } 16%, 60% { transform: scaleX(1); opacity: 1; } 75%, 100% { transform: scaleX(1); opacity: 0; } }
+.maison-flux .portier { background: #c81e28; }
+.maison-flux .portier span { color: #fff; }
+.maison-grafana img { width: 100%; }
+
+.defile { display: grid; gap: 12px; overflow: hidden; }
+.defile-rang { overflow: hidden; }
+.defile-piste { display: flex; gap: 12px; width: max-content; animation: defile 70s linear infinite; }
+.defile-piste img { width: clamp(400px, 44vw, 640px); flex: none; }
+.defile-rang.retour .defile-piste { animation-direction: reverse; }
+.defile:hover .defile-piste { animation-play-state: paused; }
+@keyframes defile { to { transform: translateX(calc(-50% - 6px)); } }
+
+/* --------------------------------------------------- Scubanion */
+.compagnon-bloc { display: grid; gap: 22px; align-items: center; }
+@media (min-width: 760px) { .compagnon-bloc { grid-template-columns: 1fr 1fr; } }
+.compagnon-scene { display: grid; place-items: end center; padding: 26px 20px 22px; border-radius: 28px; background: linear-gradient(#cdeaee 70%, #f2d9a6 70%); }
+.compagnon { position: relative; width: min(100%, 400px); }
+.compagnon svg { width: 100%; }
+.compagnon .objet { position: absolute; height: auto; aspect-ratio: 1; max-width: none; }
+.compagnon { transform-origin: 50% 95%; animation: respire 3.4s ease-in-out infinite; }
+.compagnon.saute { animation: saute .5s var(--doux-depart), respire 3.4s .5s ease-in-out infinite; }
+@keyframes respire { 50% { transform: scale(1.015, .985); } }
+@keyframes saute { 25% { transform: translateY(-20px) scale(.97, 1.05); } 65% { transform: scale(1.06, .93); } }
+.compagnon-outils { display: grid; gap: 18px; }
+.choix-espece, .choix-couleur { display: flex; flex-wrap: wrap; gap: 8px; }
+.choix { padding: 9px 18px; border: 3px solid transparent; border-radius: 999px; background: var(--fond-2); color: var(--texte); font: 700 17px/1.2 "Baloo 2 Variable", sans-serif; cursor: pointer; }
+.choix:hover { border-color: #7fb7c4; }
+.choix[aria-pressed="true"] { background: #1e3a42; color: #fff; }
+.pastille { width: 40px; height: 40px; padding: 0; border: 4px solid var(--fond-2); border-radius: 50%; background: var(--c); cursor: pointer; }
+.pastille[aria-pressed="true"] { border-color: #1e3a42; }
+.choix-objet { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.objet-choix { padding: 7px; border: 3px solid transparent; border-radius: 16px; background: var(--fond-2); cursor: pointer; }
+.objet-choix img { width: 100%; }
+.objet-choix:hover { border-color: #7fb7c4; }
+.objet-choix[aria-pressed="true"] { border-color: var(--accent); background: #ffe6da; }
+.scuba-film { margin-bottom: 50px; }
+.scuba-film video { width: 100%; border-radius: 24px; }
+.scuba-ecrans { display: grid; gap: 18px; grid-template-columns: repeat(4, minmax(170px, 1fr)); margin-inline: calc(var(--marge) * -1); padding-inline: var(--marge); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marge); }
+.scuba-ecrans figure { scroll-snap-align: start; }
+.scuba-ecrans img { width: 100%; }
+.scuba-ecrans figcaption { text-align: center; }
+
+/* -------------------------------------------------- ViscoCrowd */
+.visco-toile { width: 100%; aspect-ratio: 49 / 20.5; background: #04090f; }
+.visco-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 14px 0; }
+.visco-chrono { min-width: 92px; font: 400 27px/1 var(--mono-font); font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.visco-bouton { min-height: 40px; padding: 6px 16px; border: 1px solid var(--accent); background: none; color: var(--texte); font-weight: 600; cursor: pointer; }
+.visco-bouton:hover { background: var(--accent); color: var(--sur-accent); }
+.visco-piste { flex: 1 1 200px; accent-color: var(--accent); height: 30px; }
+.visco-comptes { display: flex; flex-wrap: wrap; gap: 6px 30px; }
+.visco-comptes li { display: flex; align-items: baseline; gap: 9px; color: var(--doux); }
+.visco-comptes b { min-width: 1.9em; color: var(--c); font: 300 33px/1 var(--titre-font); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------------------------ Kagami */
+.kagami-signature { position: relative; }
+.kagami-suite { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.kagami-suite li { display: flex; align-items: center; gap: 9px; padding: 7px 14px 7px 10px; background: var(--fond-2); color: var(--doux); }
+.kagami-suite .kanji { font-size: 27px; line-height: 1.1; }
+.kagami-suite .attendu { background: var(--texte); color: var(--fond); }
+.kagami-suite .fait { background: var(--accent); color: var(--sur-accent); }
+.kagami-etat { min-height: 2.2em; font-size: 20px; font-weight: 600; }
+.kagami-grille { display: grid; gap: 8px; margin-bottom: 24px; grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 620px) { .kagami-grille { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 980px) { .kagami-grille { grid-template-columns: repeat(6, 1fr); } }
+.kagami-signe { position: relative; display: grid; justify-items: center; padding: 10px 8px 12px; border: 0; background: var(--fond-2); cursor: pointer; transition: background .16s, color .16s; }
+.kagami-signe img { width: 82%; }
+.kagami-signe .kanji { position: absolute; top: 8px; left: 10px; color: var(--accent); font-size: 24px; line-height: 1; }
+.kagami-signe:hover { background: #3a2412; }
+.kagami-signe:active { background: var(--accent); }
+.kagami-nom { font-weight: 600; }
+.kagami-signe.rate { animation: rate .32s; }
+@keyframes rate { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.kagami-feu { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+body[data-univers="kagami"] .galerie figure { max-width: 840px; }
+
+/* -------------------------------------------------- JoJo Arena */
+.jojo-borne { display: grid; gap: 14px; }
+@media (min-width: 860px) { .jojo-borne { grid-template-columns: 1fr 250px; } }
+.jojo-ecran { border: 6px solid var(--accent); background: #000; }
+.jojo-ecran video { width: 100%; image-rendering: pixelated; }
+.jojo-menu { display: grid; gap: 6px; align-content: start; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.jojo-choix { padding: 13px 14px; border: 0; background: var(--fond-2); color: var(--texte); font: 600 19px/1.1 "Pixelify Sans Variable", monospace; text-align: left; cursor: pointer; }
+.jojo-choix:hover { background: #38257a; }
+.jojo-choix[aria-pressed="true"] { background: var(--accent); color: var(--sur-accent); }
+.jojo-choix[aria-pressed="true"]::before { content: "► "; }
+.jojo-texte { min-height: 2.6em; margin-top: 14px; font-size: 19px; }
+.jojo-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-bottom: 34px; }
+.jojo-roster li { padding: 6px 6px 8px; background: var(--fond-2); text-align: center; }
+.jojo-roster img { width: 100%; image-rendering: pixelated; transition: transform .12s steps(2); }
+.jojo-roster li:hover { background: var(--accent); color: var(--sur-accent); }
+.jojo-roster li:hover img { transform: translateY(-5px); }
+.jojo-roster span { display: block; margin-top: 4px; font: 500 14.5px/1.1 "Pixelify Sans Variable", monospace; }
+.jojo-arenes { display: grid; gap: 14px; }
+@media (min-width: 760px) { .jojo-arenes { grid-template-columns: 1fr 1fr; } }
+.jojo-arenes img { width: 100%; image-rendering: pixelated; }
+
+/* ------------------------------------------------ T'ecoutes ca */
+.tecoutes-manche img { width: 100%; border-radius: 22px; }
+.tecoutes-duo { display: grid; gap: 30px; align-items: start; max-width: 1060px; }
+@media (min-width: 760px) { .tecoutes-duo { grid-template-columns: 1fr 1fr; } }
+.tecoutes-duo img { width: 100%; border-radius: 18px; }
+.tecoutes-orga { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-top: 44px; font-size: 18px; }
+.tecoutes-orga img { width: min(100%, 330px); }
+
+/* ------------------------------------------------------ Fabron */
+.fabron-poste { display: grid; gap: 16px; }
+@media (min-width: 900px) { .fabron-poste { grid-template-columns: 1.7fr 1fr; } }
+.fabron-ecran { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #020402; box-shadow: 0 0 0 10px #1b1b1b, 0 0 0 12px #333; margin: 12px; }
+.fabron-vue, .fabron-vue img { width: 100%; height: 100%; }
+.fabron-vue img { object-fit: cover; animation: balaie 9s ease-in-out infinite alternate; }
+@keyframes balaie { from { object-position: 50% 25%; } to { object-position: 50% 75%; } }
+.fabron-neige { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.fabron-ecran::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, .25) 2px 4px), radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .65)); pointer-events: none; }
+.fabron-incruste { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 12px 18px; z-index: 1; color: #e2ffe8; font: 400 26px/1 VT323, monospace; text-shadow: 0 0 6px #000, 0 0 2px #000; }
+.fabron-heure { margin-left: auto; }
+@media (max-width: 620px) { .fabron-incruste { gap: 0 12px; padding: 8px 12px; font-size: 20px; } }
+.fabron-rec::before { content: "●"; margin-right: 6px; color: #ff2d2d; animation: rec 1.2s steps(2) infinite; }
+@keyframes rec { 50% { opacity: 0; } }
+.fabron-pupitre { display: grid; align-content: start; gap: 18px; padding: 12px 0; }
+.fabron-plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fabron-bouton { min-height: 52px; border: 1px solid #454545; background: #121212; color: #cfd6cc; font: 400 23px/1 VT323, monospace; cursor: pointer; }
+.fabron-bouton:hover { border-color: var(--accent-clair); }
+.fabron-bouton[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.fabron-etat { min-height: 3em; font: 400 28px/1.15 VT323, monospace; }
+.fabron-etat .btn { display: flex; margin-top: 12px; }
+.fabron-duo { display: grid; gap: 18px; }
+@media (min-width: 760px) { .fabron-duo { grid-template-columns: 1fr 1fr; } }
+.fabron-duo img { width: 100%; }
+
+/* -------------------------------------------------------- GRUB */
+.grub-poste { display: grid; background: #0c0f16; color: #f3efe6; }
+@media (min-width: 900px) { .grub-poste { grid-template-columns: 1fr 320px; } }
+.grub-ecran { aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.grub-ecran img { width: 100%; height: 100%; object-fit: cover; animation: demarre .4s steps(5); }
+@keyframes demarre { 0% { clip-path: inset(49% 0); filter: brightness(4); } 60% { clip-path: inset(0); } }
+.grub-liste { display: flex; flex-direction: column; min-height: 0; padding: 14px; }
+.grub-menu { position: relative; flex: 1 1 0; min-height: 250px; overflow-y: auto; }
+.grub-menu:focus-visible { outline-color: #fff; }
+.grub-option { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 12px; cursor: pointer; }
+.grub-option span { font: 400 21px/1.1 Anton, Impact, sans-serif; letter-spacing: .01em; }
+.grub-option small { color: #b9bdc9; font-size: 12.5px; text-align: right; }
+.grub-option:hover { background: #1f2533; }
+.grub-option[aria-selected="true"] { background: var(--accent); }
+.grub-option[aria-selected="true"] small { color: #fff; }
+.grub-aide { margin-top: 12px; color: #b9bdc9; font-size: 14px; }
+@media (hover: none) { .grub-aide { display: none; } }
+
+/* ----------------------------------------------- jeu de la vie */
+.vie-toile { width: 100%; cursor: crosshair; touch-action: pan-y; }
+.vie-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.vie-gen { margin-left: auto; color: var(--doux); font-variant-numeric: tabular-nums; }

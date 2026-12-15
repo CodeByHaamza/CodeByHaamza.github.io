@@ -25,6 +25,7 @@ query {
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
       totalCount
       nodes {
+        name
         isPrivate
         stargazerCount
         languages(first: 12, orderBy: {field: SIZE, direction: DESC}) {
@@ -32,6 +33,9 @@ query {
         }
       }
     }
+  }
+  organization(login: "Grimoire-du-Coeur") {
+    repositories(first: 50, privacy: PUBLIC) { nodes { stargazerCount } }
   }
 }`;
 
@@ -56,7 +60,7 @@ const brut = execFileSync("gh", ["api", "graphql", "-f", `query=${REQUETE}`], {
   encoding: "utf8",
   maxBuffer: 32 * 1024 * 1024,
 });
-const u = JSON.parse(brut).data.user;
+const { user: u, organization } = JSON.parse(brut).data;
 const cc = u.contributionsCollection;
 const depots = u.repositories.nodes;
 
@@ -82,18 +86,23 @@ if (reste / total > 0.004) {
 
 const { actuelle, record } = series(cc.contributionCalendar.weeks);
 
-// Les 71 etoiles de l'organisation Grimoire du Coeur ne sont pas comptees
-// par cette requete, qui ne regarde que mes depots personnels.
-const ETOILES_ORG = 71;
+// Les etoiles de l'organisation Grimoire du Coeur sont celles d'une equipe :
+// elles ont leur propre ligne, jamais additionnees aux miennes.
+const etoilesEquipes = (organization?.repositories.nodes ?? [])
+  .reduce((a, r) => a + r.stargazerCount, 0);
+
+// Les depots d'exercice (cours GitHub, tutoriels) gonfleraient le compte.
+const EXERCICE = /^(skills-|mslearn-|github-foundations)/;
 
 const sortie = {
   releve: new Date().toISOString().slice(0, 10),
   commits: cc.totalCommitContributions + cc.restrictedContributionsCount,
   prs: cc.totalPullRequestContributions,
-  etoiles: depots.reduce((a, r) => a + r.stargazerCount, 0) + ETOILES_ORG,
+  etoiles: depots.reduce((a, r) => a + r.stargazerCount, 0),
+  etoilesEquipes,
   // Publics seulement : annoncer 14 depots quand un visiteur n'en voit
   // que 8 est trompeur, et le compte incluait un depot professionnel.
-  depots: depots.filter((d) => !d.isPrivate).length,
+  depots: depots.filter((d) => !d.isPrivate && !EXERCICE.test(d.name)).length,
   abonnes: u.followers.totalCount,
   contributions: cc.contributionCalendar.totalContributions,
   serie: actuelle,

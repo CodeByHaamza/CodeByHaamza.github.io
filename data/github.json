@@ -1,41 +1,42 @@
 {
-  "releve": "2026-11-06",
-  "commits": 3372,
-  "prs": 524,
-  "etoiles": 102,
-  "depots": 8,
-  "abonnes": 7,
-  "contributions": 3971,
-  "serie": 53,
-  "serieRecord": 53,
+  "releve": "2026-12-15",
+  "commits": 5929,
+  "prs": 668,
+  "etoiles": 39,
+  "etoilesEquipes": 77,
+  "depots": 13,
+  "abonnes": 9,
+  "contributions": 6813,
+  "serie": 92,
+  "serieRecord": 92,
   "langages": [
     {
       "nom": "javascript",
-      "part": 38.80205263622255
+      "part": 34.147713645652715
     },
     {
       "nom": "python",
-      "part": 16.857772308204353
-    },
-    {
-      "nom": "html",
-      "part": 13.533189282813476
+      "part": 22.56588973884416
     },
     {
       "nom": "php",
-      "part": 11.372957507647055
+      "part": 12.790352968107443
+    },
+    {
+      "nom": "html",
+      "part": 11.185471511459198
     },
     {
       "nom": "css",
-      "part": 10.101668233178213
+      "part": 9.96724450643783
     },
     {
       "nom": "typescript",
-      "part": 8.356480324718596
+      "part": 6.645921995667745
     },
     {
       "nom": "autres",
-      "part": 0.9758797072157642
+      "part": 2.697405633830911
     }
   ]
 }

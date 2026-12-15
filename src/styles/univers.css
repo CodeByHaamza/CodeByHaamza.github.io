@@ -1,0 +1,225 @@
+/* Les univers. D'abord la trame commune des pages de projet, puis, pour
+   chacun, ses variables et ses quelques regles a lui. */
+
+.u-tete { position: relative; overflow: hidden; }
+.u-tete-inner { position: relative; max-width: var(--large); margin: 0 auto; padding: clamp(34px, 6vw, 92px) var(--marge) clamp(34px, 5vw, 70px); }
+.u-titre { margin-bottom: 18px; font-size: clamp(50px, 10.5vw, 158px); line-height: .92; overflow-wrap: break-word; }
+.u-logo { width: min(100%, 720px); }
+.u-accroche { max-width: 22ch; margin-bottom: 14px; font: var(--univers-style) var(--univers-graisse) clamp(26px, 3.4vw, 46px)/1.1 var(--univers-font); letter-spacing: var(--univers-espace); text-wrap: balance; }
+.u-resume { max-width: 58ch; margin-bottom: 8px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.5; }
+.u-meta { margin-bottom: 24px; color: var(--doux); }
+.prive { color: var(--doux); font-weight: 600; }
+
+.u-corps { max-width: var(--large); margin: 0 auto; padding: 0 var(--marge) clamp(40px, 6vw, 80px); }
+.u-corps h2 { margin-bottom: 14px; font-size: clamp(28px, 3.5vw, 46px); }
+.sous-titre { max-width: 60ch; margin-bottom: 20px; color: var(--doux); font-size: 18px; }
+.signature, .galerie { padding: clamp(26px, 4vw, 54px) 0; }
+.u-corps figcaption { margin-top: 10px; color: var(--doux); font-size: 15.5px; }
+
+.u-faits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 26px 34px; padding: clamp(26px, 4vw, 54px) 0; }
+.u-faits > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+.u-faits dd { color: var(--accent-clair); font: var(--univers-style) var(--univers-graisse) clamp(44px, 5.6vw, 80px)/.95 var(--univers-font); letter-spacing: var(--univers-espace); }
+.u-faits dt { max-width: 25ch; line-height: 1.4; text-wrap: balance; }
+@media (max-width: 620px) { .u-faits { grid-template-columns: 1fr 1fr; gap: 24px 20px; } }
+
+.u-etude { display: grid; gap: clamp(28px, 4vw, 52px) clamp(34px, 6vw, 100px); padding: clamp(26px, 4vw, 54px) 0; }
+@media (min-width: 860px) { .u-etude { grid-template-columns: 1fr 1fr; } }
+.u-partie h2 { font-size: clamp(25px, 2.6vw, 36px); }
+.u-partie p { max-width: 58ch; font-size: 18px; }
+
+.u-role { display: grid; gap: 28px 60px; padding: clamp(26px, 4vw, 54px) 0; border-top: 1px solid var(--bord); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.u-role h2 { font-size: 24px; }
+.u-role p { max-width: 62ch; }
+
+.u-suivant { display: grid; gap: 6px; padding: clamp(34px, 5vw, 70px) max(var(--marge), calc((100vw - var(--large)) / 2 + var(--marge))); background: var(--fond); color: var(--texte); border-top: 1px solid var(--bord); }
+.u-suivant-mot { color: var(--doux); }
+.u-suivant-nom { font: var(--univers-style) var(--univers-graisse) clamp(36px, 6.4vw, 92px)/1 var(--univers-font); letter-spacing: var(--univers-espace); text-transform: var(--univers-casse); overflow-wrap: anywhere; }
+.u-suivant-accroche { font-size: 19px; }
+.u-suivant:hover .u-suivant-nom { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
+
+/* Les fiches simples */
+.fiche-apercu img { width: 100%; }
+.fiche-images { display: grid; gap: 22px; align-items: start; }
+@media (min-width: 760px) { .fiche-images { grid-template-columns: 3.4fr 1fr; } }
+.fiche-images img { width: 100%; border-radius: var(--rayon); }
+.fiche .u-titre { font-size: clamp(46px, 8.6vw, 124px); font-stretch: 80%; letter-spacing: -.012em; }
+
+/* ------------------------------------------------- PersonaDLE */
+[data-univers="personadle"] {
+  --fond: #0d0405; --fond-2: #1f0a0c; --texte: #fff; --doux: #e3c9cb; --faible: #b8989b;
+  --bord: rgba(255, 255, 255, .18); --accent: #e60012; --accent-clair: #ff5260; --sur-accent: #fff;
+  --univers-font: Anton, Impact, sans-serif; --univers-graisse: 400; --univers-espace: .005em; --rayon: 0;
+}
+[data-univers="personadle"] .btn { transform: skewX(-9deg); }
+body[data-univers="personadle"] .u-tete { background: #e60012; }
+body[data-univers="personadle"] .u-tete::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(101deg, transparent 63%, #0d0405 63.15%),
+    radial-gradient(circle at 30% 40%, rgba(0, 0, 0, .3) 1.7px, transparent 2px) 0 0 / 11px 11px;
+}
+body[data-univers="personadle"] .u-tete::after {
+  content: "?";
+  position: absolute;
+  right: 3vw;
+  top: 50%;
+  transform: translateY(-50%) rotate(9deg);
+  color: #e60012;
+  font: 400 min(46vw, 700px)/1 Anton, Impact, sans-serif;
+}
+body[data-univers="personadle"] .u-tete .btn { border-color: #fff; background: #fff; color: #0d0405; }
+body[data-univers="personadle"] .u-tete .btn:hover { border-color: #0d0405; background: #0d0405; color: #fff; }
+body[data-univers="personadle"] .u-tete .u-meta { color: #fff; }
+body[data-univers="personadle"] .u-tete-inner { padding-right: max(var(--marge), 34%); }
+@media (max-width: 760px) {
+  body[data-univers="personadle"] .u-tete::before { background: radial-gradient(circle at 30% 40%, rgba(0, 0, 0, .3) 1.7px, transparent 2px) 0 0 / 11px 11px; }
+  body[data-univers="personadle"] .u-tete::after { display: none; }
+  body[data-univers="personadle"] .u-tete-inner { padding-right: var(--marge); }
+}
+
+/* ------------------------------------------ Grimoire du Coeur */
+[data-univers="grimoire"] {
+  --fond: #100c0a; --fond-2: #1d1612; --texte: #f4e9d4; --doux: #cdbda2; --faible: #a09077;
+  --bord: rgba(244, 233, 212, .18); --accent: #c9243f; --accent-clair: #f0a868; --sur-accent: #fff;
+  --univers-font: "Shippori Mincho", "Times New Roman", serif; --univers-graisse: 800; --univers-espace: -.02em; --rayon: 2px;
+}
+body[data-univers="grimoire"] .u-tete { background: #100c0a url("/img/grimoire/p2-philemon.webp") 82% 0 / auto 158% no-repeat; }
+body[data-univers="grimoire"] .u-tete::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #100c0a 12%, rgba(16, 12, 10, .86) 48%, rgba(16, 12, 10, .35)); }
+body[data-univers="grimoire"] .u-partie p { font: 500 18.5px/1.75 "Shippori Mincho", serif; }
+
+/* ----------------------------------------------------- Maison */
+[data-univers="maison"] {
+  --fond: #111; --fond-2: #1c1b18; --texte: #f5f1e6; --doux: #c9c2ae; --faible: #9b9482;
+  --bord: rgba(245, 241, 230, .17); --accent: #d4a017; --accent-clair: #f0c04a; --sur-accent: #140f02;
+  --univers-font: "Martian Mono Variable", monospace; --univers-graisse: 800; --univers-espace: -.06em; --rayon: 0;
+}
+body[data-univers="maison"] .u-tete { border-bottom: 5px solid #c81e28; background: #111 url("/img/maison/couverture.webp") 100% 50% / auto 100% no-repeat; }
+body[data-univers="maison"] .u-tete::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #111 40%, rgba(17, 17, 17, .82) 66%, rgba(17, 17, 17, .38)); }
+body[data-univers="maison"] .u-accroche { font-size: clamp(22px, 2.5vw, 34px); line-height: 1.25; max-width: 27ch; }
+[data-univers="maison"] h2, [data-univers="maison"] .u-suivant-nom { font-stretch: 80%; }
+body[data-univers="maison"] .u-faits dd { font-size: clamp(38px, 4vw, 58px); }
+.vitrine[data-univers="maison"] h2 { font-size: clamp(29px, 3.5vw, 50px); line-height: 1.12; }
+
+/* -------------------------------------------------- Scubanion */
+[data-univers="scubanion"] {
+  --fond: #e6f3f4; --fond-2: #fff; --texte: #1e3a42; --doux: #3f636d; --faible: #52737c;
+  --bord: rgba(30, 58, 66, .2); --accent: #f0855a; --accent-clair: #b24a20; --sur-accent: #2a0f03;
+  --univers-font: "Baloo 2 Variable", sans-serif; --univers-graisse: 800; --univers-espace: -.02em; --rayon: 18px;
+}
+[data-univers="scubanion"] .btn-plein:hover { background: #1e3a42; border-color: #1e3a42; color: #fff; }
+body[data-univers="scubanion"] .u-tete { background: linear-gradient(180deg, #bfe3e8, #e6f3f4); }
+body[data-univers="scubanion"] .u-tete::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 46px;
+  background: radial-gradient(ellipse 60px 34px at 60px 50px, #e6f3f4 98%, transparent) 0 0 / 120px 46px repeat-x;
+}
+
+@media (min-width: 901px) { body[data-univers="scubanion"] .u-tete-inner > * { max-width: 46%; } body[data-univers="scubanion"] .u-titre { max-width: 100%; } }
+.famille { position: absolute; right: max(var(--marge), calc((100vw - var(--large)) / 2 + var(--marge))); bottom: 20px; display: flex; align-items: end; width: 45%; }
+.famille .compagnon { flex: 1; margin-inline: -2.5%; }
+.famille .compagnon:nth-child(2) { flex: 1.35; z-index: 1; }
+.famille .compagnon:nth-child(1) { animation-delay: -.9s; }
+.famille .compagnon:nth-child(3) { animation-delay: -1.9s; }
+@media (max-width: 900px) { .famille { position: relative; right: auto; bottom: auto; width: min(100% - 2 * var(--marge), 460px); margin: 0 auto 26px; } }
+
+/* ------------------------------------------------- ViscoCrowd */
+[data-univers="viscocrowd"] {
+  --fond: #071019; --fond-2: #0f2130; --texte: #eaf6f9; --doux: #a8c4cd; --faible: #7f9ea9;
+  --bord: rgba(95, 211, 224, .24); --accent: #35c9d6; --accent-clair: #6fe3ee; --sur-accent: #03171b;
+  --univers-graisse: 300; --univers-espace: -.035em; --rayon: 2px;
+}
+body[data-univers="viscocrowd"] {
+  background:
+    linear-gradient(rgba(95, 211, 224, .055) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(95, 211, 224, .055) 1px, transparent 1px) 0 0 / 48px 48px, #071019;
+}
+body[data-univers="viscocrowd"] .u-tete::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 45%;
+  background: url("/img/visco/couverture.webp") 100% 50% / contain no-repeat;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 45%);
+  mask: linear-gradient(90deg, transparent, #000 45%);
+}
+@media (max-width: 900px) { body[data-univers="viscocrowd"] .u-tete::before { display: none; } }
+
+/* ----------------------------------------------------- Kagami */
+[data-univers="kagami"] {
+  --fond: #140d08; --fond-2: #24170d; --texte: #fff4e6; --doux: #e0c6a8; --faible: #ad937a;
+  --bord: rgba(255, 244, 230, .18); --accent: #ff7a18; --accent-clair: #ffa45c; --sur-accent: #1b0d02;
+  --univers-espace: -.025em; --rayon: 3px;
+}
+body[data-univers="kagami"] .u-tete { background: #ff7a18; color: #1b0d02; }
+body[data-univers="kagami"] .u-tete .u-meta { color: #3a1c05; }
+body[data-univers="kagami"] .u-tete .btn { border-color: #1b0d02; color: #1b0d02; }
+body[data-univers="kagami"] .u-tete .btn:hover, body[data-univers="kagami"] .u-tete .btn-plein { background: #1b0d02; color: #fff4e6; }
+.u-kanji { position: absolute; top: -8%; right: 0; color: #1b0d02; font-size: min(52vw, 660px); font-weight: 400; line-height: 1; opacity: .16; pointer-events: none; }
+
+/* ------------------------------------------------- JoJo Arena */
+[data-univers="jojo-arena"] {
+  --fond: #170e33; --fond-2: #241850; --texte: #f6f1ff; --doux: #c7bbe8; --faible: #9d90c4;
+  --bord: rgba(255, 216, 74, .28); --accent: #ffd84a; --accent-clair: #ffd84a; --sur-accent: #1b0f3d;
+  --univers-font: "Pixelify Sans Variable", monospace; --univers-graisse: 700; --univers-espace: 0; --rayon: 0;
+}
+body[data-univers="jojo-arena"] .u-tete { background: url("/img/jojo/fight.webp") center / cover; image-rendering: pixelated; }
+body[data-univers="jojo-arena"] .u-tete::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23, 14, 51, .95) 30%, rgba(23, 14, 51, .6)); }
+body[data-univers="jojo-arena"] .u-titre { color: #ffd84a; text-shadow: .05em .05em 0 #c02a6a; }
+
+/* ---------------------------------------------- T'ecoutes ca */
+[data-univers="tecoutes-ca"] {
+  --fond: #0f0f14; --fond-2: #1b1b24; --texte: #fff; --doux: #c3c5d2; --faible: #9497a8;
+  --bord: rgba(255, 255, 255, .16); --accent: #3b82f6; --accent-clair: #ff6ea1; --sur-accent: #04102a;
+  --univers-font: Bungee, Impact, sans-serif; --univers-graisse: 400; --univers-espace: -.02em; --rayon: 14px;
+}
+body[data-univers="tecoutes-ca"] .u-tete { background: linear-gradient(100deg, #3b82f6 0 34%, #ff4f8b 34% 67%, #ef4444 67%); color: #0f0f14; }
+body[data-univers="tecoutes-ca"] .u-tete .u-meta { color: #0f0f14; }
+body[data-univers="tecoutes-ca"] .u-tete .btn { border-color: #0f0f14; background: #0f0f14; color: #fff; }
+body[data-univers="tecoutes-ca"] .u-tete .btn:hover { background: #fff; color: #0f0f14; }
+body[data-univers="tecoutes-ca"] .u-resume { font-weight: 600; }
+[data-univers="tecoutes-ca"] .btn { border-radius: 999px; }
+[data-univers="tecoutes-ca"] h2 { font-size: clamp(23px, 2.9vw, 38px); line-height: 1.12; }
+body[data-univers="tecoutes-ca"] .u-titre { font-size: clamp(40px, 8.6vw, 128px); }
+body[data-univers="tecoutes-ca"] .u-partie h2, body[data-univers="tecoutes-ca"] .u-role h2 { font-size: clamp(21px, 2vw, 27px); }
+
+/* ------------------------------------ Five Nights at Fabron */
+[data-univers="five-nights-at-fabron"] {
+  --fond: #080808; --fond-2: #151515; --texte: #e9ece6; --doux: #b3bab0; --faible: #8d958b;
+  --bord: rgba(233, 236, 230, .17); --accent: #dc2626; --accent-clair: #ff6a6a; --sur-accent: #fff;
+  --univers-font: VT323, monospace; --univers-graisse: 400; --univers-espace: 0; --rayon: 0;
+}
+body[data-univers="five-nights-at-fabron"] .u-tete { background: url("/img/fabron/desk_open_redbear_left.webp") 50% 40% / cover; }
+body[data-univers="five-nights-at-fabron"] .u-tete::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, .3) 2px 4px), linear-gradient(90deg, rgba(8, 8, 8, .94) 25%, rgba(8, 8, 8, .52));
+}
+body[data-univers="five-nights-at-fabron"] .u-titre img { width: min(100%, 540px); mix-blend-mode: screen; }
+body[data-univers="five-nights-at-fabron"] .u-corps h2 { font-size: clamp(36px, 4.4vw, 58px); }
+body[data-univers="five-nights-at-fabron"] .u-partie h2, body[data-univers="five-nights-at-fabron"] .u-role h2 { font-size: 36px; color: var(--accent-clair); }
+body[data-univers="five-nights-at-fabron"] .u-faits dd { font-size: clamp(62px, 7.4vw, 108px); }
+
+/* ------------------------------------------------------- GRUB */
+[data-univers="persona-grub-themes"] {
+  --fond: #f3efe6; --fond-2: #fff; --texte: #0c0f16; --doux: #3f4452; --faible: #5c6170;
+  --bord: rgba(12, 15, 22, .22); --accent: #c8102e; --accent-clair: #c8102e; --sur-accent: #fff;
+  --univers-font: Anton, Impact, sans-serif; --univers-graisse: 400; --univers-espace: .003em; --rayon: 0;
+}
+[data-univers="persona-grub-themes"] .btn-plein:hover { background: #0c0f16; border-color: #0c0f16; }
+body[data-univers="persona-grub-themes"] .u-titre { max-width: 100%; font-size: clamp(56px, 9.6vw, 146px); text-transform: uppercase; overflow-wrap: normal; }
+body[data-univers="persona-grub-themes"] .u-tete::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/img/grub/joker.webp") 70% 50% / cover;
+  clip-path: polygon(54% 0, 100% 0, 100% 100%, 42% 100%);
+}
+@media (max-width: 860px) {
+  body[data-univers="persona-grub-themes"] .u-tete { padding-top: 56vw; }
+  body[data-univers="persona-grub-themes"] .u-tete::before { inset: 0 0 auto; height: 56vw; clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
+}
+@media (min-width: 861px) { body[data-univers="persona-grub-themes"] .u-tete-inner > * { max-width: 40%; } }

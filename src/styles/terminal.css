@@ -1,0 +1,64 @@
+/* ---------------------------------------------------- vue terminal */
+
+body[data-vue="terminal"] { font: 14px/1.65 var(--mono-font); }
+body[data-vue="terminal"] #app {
+  max-width: 92ch;
+  margin: 0 auto;
+  padding: 26px clamp(14px, 4vw, 44px) 6rem;
+}
+
+.banniere {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  margin: 0 0 .2em;
+  color: #f4f4ff;
+  font: inherit;
+  line-height: 1.05;
+  white-space: pre;
+  /* Pas de overflow-x : sur 43 colonnes, une barre de defilement
+     apparaissait sous le prenom des que la fenetre retrecissait. */
+  font-size: min(1em, 3.3vw);
+}
+.banniere::before, .banniere::after {
+  content: attr(data-texte);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.banniere::before { color: #7fd6ff; transform: translate(-2px, 1px); }
+.banniere::after { color: #ff5c7a; transform: translate(2px, -1px); }
+
+.ligne { margin: 0; white-space: pre-wrap; overflow-wrap: break-word; }
+.echo { margin-top: 1.1em; }
+.sourdine { color: var(--faible); }
+.erreur { color: #ff5c7a; }
+.titre { color: #f9e2af; font-weight: 700; }
+.section-t { color: var(--accent); }
+.dossier { color: #7fd6ff; }
+.barre { color: #4ade80; }
+.u { color: #7fd6ff; }
+.w { color: #f9e2af; }
+
+#terminal a { color: #7fd6ff; text-underline-offset: 3px; }
+#terminal a:hover { text-decoration: underline; }
+
+.media { margin: .8em 0 1.1em; max-width: 46ch; }
+.media img { display: block; width: 100%; border: 1px solid var(--bord); border-radius: 8px; }
+.media figcaption { margin-top: .45em; color: var(--faible); font-size: .86em; line-height: 1.5; }
+
+#barreSaisie { display: flex; align-items: baseline; margin-top: 1.1em; }
+#invite { white-space: pre; }
+#saisie {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--texte);
+  font: inherit;
+  caret-color: #7fd6ff;
+  outline: none;
+}
+
