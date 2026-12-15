@@ -1,61 +1,65 @@
 // Ma photo de profil, frappee comme une piece : ma photo d'un cote, mon
 // avatar GitHub de l'autre. Elle se retourne seule de temps en temps ; au
-// clic, on la lance.
+// clic, on la lance. Cinq lancers d'affilee, et la rotation devient d'or.
 
-import type { Langue } from "../contenu/donnees";
-import { bloc, calme, chaque, dire, el, image } from "../ui";
+import type { Bi, Langue } from "../contenu/donnees";
+import { bloc, calme, chaque, dire, tempsArrete } from "../ui";
+import { disquePiece, pose } from "./disque";
+import { rotationOr } from "./rotation";
 
-const EPAISSEUR = 12;
-/** L'axe est un peu penche : une piece lancee ne tourne jamais bien droit. */
-const pose = (angle: number) => `rotateZ(14deg) rotateX(${angle}deg) rotateZ(-14deg)`;
+const D_AFFILEE = 5;
+/** Le temps laisse entre deux lancers pour qu'ils se suivent. */
+const PATIENCE = 2500;
+const CLE_OR = "rotation";
 
-function cote(src: string, angle: number): HTMLElement {
-  const i = image(src, "", 400, 400);
-  i.loading = "eager";
-  const n = bloc("span", "piece-cote", i);
-  n.style.transform = `${pose(angle)} translateZ(${EPAISSEUR / 2}px)`;
-  return n;
-}
+const FACES: { src: string; nom: Bi }[] = [
+  { src: "/img/moi/pile.webp", nom: { fr: "Ma photo, de profil", en: "My photo, in profile" } },
+  { src: "/img/moi/face.webp", nom: { fr: "Mon avatar GitHub, un dessin de manga", en: "My GitHub avatar, a manga drawing" } },
+];
+/** Le troisieme cote d'une piece : il se merite. */
+const TUSK = { src: "/img/tusk.gif", nom: { fr: "Tusk, le troisième côté", en: "Tusk, the third side" } };
 
 export function piece(l: Langue): HTMLButtonElement {
-  const disque = el("span", "piece-disque");
-  // La tranche : des disques stries empiles, un par pixel d'epaisseur.
-  for (let z = -EPAISSEUR / 2; z < EPAISSEUR / 2; z++) {
-    const t = el("span", "piece-tranche");
-    t.style.transform = `translateZ(${z + 0.5}px)`;
-    disque.append(t);
-  }
-  disque.append(cote("/img/moi/pile.webp", 0), cote("/img/moi/face.webp", 180));
-
+  const faces = localStorage.getItem(CLE_OR) ? [...FACES, TUSK] : [...FACES];
+  const { n: disque, images } = disquePiece(faces[0].src, faces[1].src);
   const saut = bloc("span", "piece-saut", bloc("span", "piece-pose", disque));
   const b = bloc("button", "piece", saut);
   b.type = "button";
 
   let angle = 0;
+  let face = 0;
   let enVol = false;
   let encore = false;
   let survol = false;
   let aLaMain = false;
+  let serie = 0;
+  let dernier = 0;
 
-  const nommer = () => b.setAttribute("aria-label", angle % 360 === 0
-    ? dire(l, "Ma photo, de profil. Lancer la pièce", "My photo, in profile. Flip the coin")
-    : dire(l, "Mon avatar GitHub, un dessin de manga. Lancer la pièce", "My GitHub avatar, a manga drawing. Flip the coin"));
+  const nommer = () => b.setAttribute("aria-label",
+    `${faces[face].nom[l]}. ${dire(l, "Lancer la pièce", "Flip the coin")}`);
 
   function arriver(fin: number): void {
     angle = fin % 360;
+    face = (face + 1) % faces.length;
     disque.style.transform = pose(angle);
     b.classList.remove("vole");
     enVol = false;
     nommer();
-    if (encore) {
+    if (serie >= D_AFFILEE) {
+      dorer();
+    } else if (encore) {
       encore = false;
-      retourner(5, 150, 1150);
+      lancer();
     }
   }
 
   /** Un nombre impair de demi-tours : elle retombe toujours sur l'autre cote. */
   function retourner(demiTours: number, hauteur: number, duree: number): void {
     const fin = angle + 180 * demiTours;
+    // Le cote cache recoit la face suivante avant de se montrer.
+    const cache = images[angle % 360 === 0 ? 1 : 0];
+    const suivante = faces[(face + 1) % faces.length].src;
+    if (cache.getAttribute("src") !== suivante) cache.src = suivante;
     if (calme()) {
       arriver(fin);
       return;
@@ -78,21 +82,47 @@ export function piece(l: Langue): HTMLButtonElement {
     };
   }
 
+  /** A la main. Chaque lancer qui suit le precedent la fait briller plus. */
+  function lancer(): void {
+    serie = performance.now() - dernier < PATIENCE ? serie + 1 : 1;
+    b.style.setProperty("--elan", String(serie / D_AFFILEE));
+    if (serie >= D_AFFILEE) retourner(9, 210, 1500);
+    else retourner(5, 150, 1150);
+    dernier = performance.now() + (calme() ? 0 : 1150);
+  }
+
+  function dorer(): void {
+    serie = 0;
+    dernier = 0;
+    encore = false;
+    b.style.removeProperty("--elan");
+    if (!faces.includes(TUSK)) faces.push(TUSK);
+    localStorage.setItem(CLE_OR, "or");
+    rotationOr(l, faces[face].src, b);
+  }
+
   b.addEventListener("click", () => {
     aLaMain = true;
     if (enVol) encore = true;
-    else retourner(5, 150, 1150);
+    else lancer();
   });
   b.addEventListener("pointerenter", (ev) => {
     if (ev.pointerType !== "mouse") return;
     survol = true;
-    if (!enVol && !calme()) retourner(1, 26, 800);
+    if (!enVol && !calme() && !tempsArrete()) retourner(1, 26, 800);
   });
   b.addEventListener("pointerleave", () => { survol = false; });
 
   // Des qu'on l'a prise en main, elle ne bouge plus toute seule.
   chaque(4200, () => {
     if (!enVol && !survol && !aLaMain && !calme() && !b.matches(":focus-visible")) retourner(1, 26, 900);
+  });
+  // L'elan retombe si on s'arrete en route.
+  chaque(500, () => {
+    if (!enVol && serie && performance.now() - dernier > PATIENCE) {
+      serie = 0;
+      b.style.removeProperty("--elan");
+    }
   });
 
   disque.style.transform = pose(0);

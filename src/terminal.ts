@@ -188,7 +188,7 @@ const CMD: Record<string, Commande> = {
       ["ram", "32 GB G.Skill DDR5-6000 CL36"],
       ["disk", "2× 990 EVO Plus 2 TB · IronWolf 8 TB"],
       ["shell", "pwsh 7 + oh-my-posh"],
-      ["server", "karrouchi-server · Ubuntu 26.04"],
+      [e.langue === "fr" ? "serveur" : "server", "ASUS · Ubuntu"],
       [e.langue === "fr" ? "monte en" : "built in",
        e.langue === "fr" ? "8 ans d'economies, piece par piece"
                          : "8 years of saving, part by part"],
@@ -208,7 +208,14 @@ const CMD: Record<string, Commande> = {
       : "Nice try. You are not in the sudoers file. This incident will be reported.",
       "erreur"),
   ],
+
+  // Absentes de l'aide, expres.
+  konami: () => {
+    window.dispatchEvent(new CustomEvent("secret:temps"));
+    return [t("ZA WARUDO", "titre")];
+  },
 };
+CMD["za-warudo"] = CMD.konami;
 
 export function completer(ligne: string, e: Etat): string {
   const morceaux = ligne.split(/\s+/);

@@ -69,6 +69,15 @@ export const ROUTES: Route[] = [
     description: { fr: "Où m'écrire.", en: "Where to write to me." },
     apercu: "accueil",
   },
+  {
+    chemin: "/recruteur",
+    titre: { fr: "En 30 secondes", en: "In 30 seconds" },
+    description: {
+      fr: "L'essentiel pour un recruteur pressé : ce que je fais, avec quoi, ce que je vise, et trois projets à ouvrir.",
+      en: "The essentials for a recruiter in a hurry: what I do, what I use, what I am aiming for, and three projects to open.",
+    },
+    apercu: "recruteur",
+  },
   ...PROJETS.map((p): Route => ({
     chemin: `/projets/${p.id}`,
     titre: { fr: p.nom, en: p.nom },

@@ -41,6 +41,16 @@ ACCUEIL = COMMUN + """
   .tome-nom { font-size: calc(var(--t-taille) * .82); }
   .accueil > :not(.hero):not(.rayon) { display: none; }
 """
+RECRUTEUR = COMMUN + """
+  .presse { padding-top: 34px; }
+  .presse-titre { font-size: 158px; }
+  .presse-face { width: 190px; }
+  .presse-fiche strong { font-size: 25px; white-space: nowrap; }
+  .presse-fiche > div { padding: 10px 0; }
+  .presse-fiche > div:nth-child(4), .presse .actions, .presse-mail, .presse-sous, .presse-projets { display: none; }
+  .presse-corps { grid-template-columns: 7fr 4fr; gap: 50px; }
+  .presse-preuves > div { padding: 20px 0; }
+"""
 
 
 def main() -> None:
@@ -69,6 +79,11 @@ def main() -> None:
               document.querySelector(".u-tete").append(n);
             }""")
             garder(nom)
+        # Sans animation, le titre reste a 30 au lieu de decompter.
+        page.emulate_media(reduced_motion="reduce")
+        page.goto(BASE + "/recruteur")
+        page.add_style_tag(content=RECRUTEUR)
+        garder("recruteur")
         nav.close()
 
 

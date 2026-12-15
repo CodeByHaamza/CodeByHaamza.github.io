@@ -152,8 +152,11 @@ export const LIENS: { nom: string; url: string; affiche: string }[] = [
   { nom: "Steam", url: "https://steamcommunity.com/profiles/76561199179744533/", affiche: "steamcommunity.com" },
 ];
 
-/** Le CV public, depose dans public/cv. Vide : le lien disparait. */
-export const CV = "/cv/hamza-karrouchi-cv.pdf";
+/** Le CV public, dans public/cv : sans telephone ni adresse. */
+export const CV: Bi = {
+  fr: "/cv/hamza-karrouchi-cv.pdf",
+  en: "/cv/hamza-karrouchi-cv-en.pdf",
+};
 
 export const GOUTS: Record<Langue, string[]> = {
   fr: [

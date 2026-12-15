@@ -19,14 +19,18 @@ import "./styles/pages.css";
 import "./styles/univers.css";
 import "./styles/signatures.css";
 import "./styles/entreprises.css";
+import "./styles/recruteur.css";
+import "./styles/secrets.css";
 import "./styles/terminal.css";
 
 import { pageAccueil } from "./pages/accueil";
 import { pageContact, pageEquipes, pageMoi, pageProjets } from "./pages/simples";
 import { pageEntreprise, pageParcours } from "./pages/parcours";
 import { pageProjet } from "./pages/projet";
+import { pageRecruteur } from "./pages/recruteur";
 import { barreNav, brancherRevelations, calme, el, lien, nettoyer, pied } from "./ui";
 import { monterTerminal } from "./vue-terminal";
+import { ecouterLeCode } from "./secrets";
 import { REDIRECTIONS, routePour } from "./contenu/routes";
 import type { Langue } from "./contenu/donnees";
 
@@ -71,6 +75,7 @@ function contenuPour(chemin: string, l: Langue): HTMLElement {
   if (chemin === "/equipes") return pageEquipes(l);
   if (chemin === "/moi") return pageMoi(l);
   if (chemin === "/contact") return pageContact(l);
+  if (chemin === "/recruteur") return pageRecruteur(l);
   if (rubrique === "projets") return pageProjet(id, l) ?? introuvable(l);
   if (rubrique === "parcours") return pageEntreprise(id, l) ?? introuvable(l);
   return introuvable(l);
@@ -78,6 +83,7 @@ function contenuPour(chemin: string, l: Langue): HTMLElement {
 
 /** L'univers habille le corps entier : en-tete et pied compris. */
 function universPour(chemin: string): string {
+  if (chemin === "/recruteur") return "recruteur";
   const [, rubrique, id] = chemin.split("/");
   return id && (rubrique === "projets" || rubrique === "parcours") ? id : "base";
 }
@@ -175,6 +181,8 @@ document.addEventListener("keydown", (ev) => {
     quitterTerminal();
   }
 });
+
+ecouterLeCode(() => langue);
 
 // Une adresse #terminal ou une commande en fragment ouvre directement le
 // terminal : les liens profonds d'avant continuent de marcher.

@@ -73,6 +73,15 @@ export function nombre(v: string, l: Langue): string {
 export const calme = (): boolean =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* ------------------------------------------------ le temps */
+
+let arrete = false;
+/** Pendant l'arret du temps (secrets.ts), plus rien n'avance tout seul. */
+export function figer(v: boolean): void {
+  arrete = v;
+}
+export const tempsArrete = (): boolean => arrete;
+
 /* --------------------------------------------- quitter une page */
 
 const aNettoyer: (() => void)[] = [];
@@ -94,7 +103,7 @@ export function boucle(cible: Element, pas: (dt: number) => void): void {
   const tour = (t: number) => {
     const dt = avant ? Math.min((t - avant) / 1000, 0.1) : 0;
     avant = t;
-    pas(dt);
+    if (!arrete) pas(dt);
     id = visible ? requestAnimationFrame(tour) : 0;
   };
   const io = new IntersectionObserver(([e]) => {
@@ -115,7 +124,7 @@ export function boucle(cible: Element, pas: (dt: number) => void): void {
 /** Repete `f` tant qu'on est sur la page et que l'onglet est visible. */
 export function chaque(ms: number, f: () => void): void {
   const id = window.setInterval(() => {
-    if (!document.hidden) f();
+    if (!document.hidden && !arrete) f();
   }, ms);
   surSortie(() => window.clearInterval(id));
 }
@@ -238,6 +247,7 @@ export function pied(l: Langue): HTMLElement {
   const liens = el("nav", "pied-liens");
   liens.setAttribute("aria-label", dire(l, "Me retrouver ailleurs", "Find me elsewhere"));
   for (const x of LIENS) liens.append(lien(x.url, x.nom));
+  liens.append(lien("/recruteur", dire(l, "En 30 secondes", "In 30 seconds")));
 
   return bloc("footer", "pied",
     bloc("div", "pied-inner",

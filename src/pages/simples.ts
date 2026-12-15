@@ -113,15 +113,12 @@ export function pageMoi(l: Langue): HTMLElement {
   for (const para of A_PROPOS[l].join("\n").split("\n\n")) {
     texte.append(el("p", undefined, para.replace(/\n/g, " ")));
   }
-  const actions = bloc("div", "actions",
+  const cv = lien(CV[l], dire(l, "Mon CV en PDF", "My CV as a PDF"), "btn");
+  cv.target = "_blank";
+  texte.append(bloc("div", "actions",
     lien("/contact", dire(l, "Me contacter", "Contact me"), "btn btn-plein"),
-    lien("/parcours", dire(l, "Mon parcours", "My experience"), "btn"));
-  if (CV) {
-    const cv = lien(CV, dire(l, "Mon CV en PDF", "My CV as a PDF"), "btn");
-    cv.target = "_blank";
-    actions.append(cv);
-  }
-  texte.append(actions);
+    lien("/parcours", dire(l, "Mon parcours", "My experience"), "btn"),
+    cv));
   const face = image("/img/moi/studio-2.webp", dire(l, "Hamza Karrouchi, portrait", "Hamza Karrouchi, portrait"), 864, 1152, "moi-face");
   face.loading = "eager";
 
@@ -177,5 +174,7 @@ export function pageContact(l: Langue): HTMLElement {
     el("p", "intro", dire(l,
       "Le plus simple reste le mail. Pour parler Persona, JoJo ou serveurs, Discord marche aussi.",
       "Email is the simplest. To talk Persona, JoJo or servers, Discord works too.")),
-    liste);
+    liste,
+    bloc("p", "note contact-presse", dire(l, "Tu recrutes ? Tout tient ", "Hiring? It all fits "),
+      lien("/recruteur", dire(l, "en 30 secondes", "in 30 seconds"), "lien-texte"), "."));
 }

@@ -167,14 +167,12 @@ export function appel(l: Langue): HTMLElement {
 export function pageAccueil(l: Langue): HTMLElement {
   const f = el("div", "accueil");
 
+  const cv = lien(CV[l], dire(l, "Mon CV", "My CV"), "btn");
+  cv.target = "_blank";
   const actions = bloc("div", "actions",
     lien("/projets", dire(l, "Voir les projets", "See the projects"), "btn btn-plein"),
-    lien("/moi", dire(l, "Qui je suis", "Who I am"), "btn"));
-  if (CV) {
-    const cv = lien(CV, dire(l, "Mon CV", "My CV"), "btn");
-    cv.target = "_blank";
-    actions.append(cv);
-  }
+    lien("/recruteur", dire(l, "Recruteur pressé ?", "Hiring, in a hurry?"), "btn"),
+    cv);
 
   f.append(
     bloc("section", "hero",

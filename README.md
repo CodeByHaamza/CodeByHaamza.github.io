@@ -11,6 +11,7 @@ morceau du projet qui marche vraiment dans la page.
 | `/parcours`, `/parcours/:id` | une page par entreprise, à ses couleurs |
 | `/equipes` | ce que j'ai fait dans les organisations, dépôt par dépôt |
 | `/moi`, `/contact` | |
+| `/recruteur` | l'essentiel en 30 secondes, et le CV en deux langues |
 
 Le site est en français et en anglais. La **vue terminal** s'ouvre avec le
 bouton `>_` ou la touche `~` ; `exit` en ressort.
@@ -23,6 +24,9 @@ bouton `>_` ou la touche `~` ; `exit` en ressort.
 - **Scubanion** : les quatre animaux et les seize objets de l'appli, à assembler.
 - **Kagami** : la suite de signes de la boule de feu.
 - **Five Nights at Fabron** : onze caméras, des créatures qui bougent quand on ne regarde pas.
+
+Il y a aussi deux secrets. L'un est dans la pièce de l'accueil, l'autre se tape
+au clavier comme dans un vieux jeu de combat.
 
 ## Où changer quoi
 

@@ -128,8 +128,10 @@
 /* Sur telephone, les tomes sont poses a plat, en pile. */
 @media (max-width: 760px) {
   .hero-nom { white-space: normal; font-size: 29vw; }
-  .hero-bas { align-items: flex-start; }
-  .hero-phrase { font-size: 18px; }
+  .hero-bas { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px 18px; }
+  .hero-texte { display: contents; }
+  .hero-bas .actions { grid-column: 1 / -1; }
+  .hero-phrase { margin: 0; font-size: 18px; }
   .hero-bas .actions .btn { padding-inline: 15px; }
   .vitrine[data-univers="maison"] .vitrine-piece { padding-inline: 0; }
   .chiffres { grid-template-columns: 1fr 1fr; }
