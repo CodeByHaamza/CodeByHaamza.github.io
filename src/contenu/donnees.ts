@@ -143,7 +143,6 @@ export const LIENS: { nom: string; url: string; affiche: string }[] = [
   { nom: "GitHub", url: "https://github.com/CodeByHaamza", affiche: "CodeByHaamza" },
   { nom: "LinkedIn", url: "https://www.linkedin.com/in/hamza-karrouchi/", affiche: "in/hamza-karrouchi" },
   { nom: "Mail", url: `mailto:${MAIL}`, affiche: MAIL },
-  { nom: "Instagram", url: "https://www.instagram.com/hamza_06510/", affiche: "@hamza_06510" },
   { nom: "Discord", url: "https://discord.com/users/690536004758536192", affiche: "discord.com" },
   { nom: "Steam", url: "https://steamcommunity.com/profiles/76561199179744533/", affiche: "steamcommunity.com" },
 ];
