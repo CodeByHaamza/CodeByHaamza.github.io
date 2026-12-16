@@ -14,10 +14,22 @@ import "@fontsource/bungee/latin.css";
 import "@fontsource/vt323/latin.css";
 import "@fontsource/shippori-mincho/latin-500.css";
 import "@fontsource/shippori-mincho/latin-800.css";
+import "@fontsource/playwrite-fr-moderne/latin-400.css";
+import "@fontsource/barlow-condensed/latin-600.css";
+import "@fontsource/barlow-condensed/latin-800.css";
+import "@fontsource-variable/rubik";
+import "@fontsource/young-serif/latin.css";
+import "@fontsource/special-elite/latin.css";
+import "@fontsource-variable/doto";
+import "@fontsource/saira-stencil-one/latin.css";
+import "@fontsource/dela-gothic-one/latin.css";
+import "@fontsource-variable/bodoni-moda/standard.css";
+import "@fontsource-variable/bodoni-moda/standard-italic.css";
 import "./styles/base.css";
 import "./styles/pages.css";
 import "./styles/univers.css";
 import "./styles/signatures.css";
+import "./styles/fiches.css";
 import "./styles/entreprises.css";
 import "./styles/recruteur.css";
 import "./styles/secrets.css";
@@ -28,7 +40,9 @@ import { pageContact, pageEquipes, pageMoi, pageProjets } from "./pages/simples"
 import { pageEntreprise, pageParcours } from "./pages/parcours";
 import { pageProjet } from "./pages/projet";
 import { pageRecruteur } from "./pages/recruteur";
-import { barreNav, brancherRevelations, calme, el, lien, nettoyer, pied } from "./ui";
+import { arrivee, barreNav, brancherRevelations, calme, el, lien, nettoyer, pied, reprendre } from "./ui";
+import { teindreIcone } from "./icone";
+import { traduire } from "./traduction";
 import { monterTerminal } from "./vue-terminal";
 import { ecouterLeCode } from "./secrets";
 import { REDIRECTIONS, routePour } from "./contenu/routes";
@@ -120,6 +134,9 @@ function rendre(brut: string, defiler = true): void {
 
   document.body.dataset.vue = "site";
   document.body.dataset.univers = universPour(chemin);
+  // Les entrees en scene des univers ne se jouent qu'a l'arrivee.
+  document.body.classList.toggle("arrive", arrivee());
+  teindreIcone(document.body.dataset.univers);
   const route = routePour(chemin);
   document.title = !route ? "Hamza Karrouchi"
     : chemin === "/" ? route.titre[langue]
@@ -141,7 +158,13 @@ function rendre(brut: string, defiler = true): void {
 function changerLangue(n: Langue): void {
   langue = n;
   localStorage.setItem(CLE_LANGUE, n);
-  rendre(location.pathname, false);
+  traduire(n, () => {
+    reprendre(true);
+    rendre(location.pathname, false);
+    reprendre(false);
+    // Le bouton vient d'etre refait : le clavier ne doit pas le perdre.
+    document.querySelector<HTMLElement>(".bascule")?.focus({ preventScroll: true });
+  });
 }
 
 function naviguer(href: string): void {

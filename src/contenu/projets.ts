@@ -1,5 +1,5 @@
-// Les projets a univers, dans l'ordre de l'etagere, puis les fiches
-// simples. Un projet ajoute ici apparait sur l'accueil, dans la liste,
+// Les dix tomes, dans l'ordre de l'etagere, puis les autres projets
+// (fiches.ts). Un projet ajoute ici apparait sur l'accueil, dans la liste,
 // dans le terminal et dans les routes.
 
 import type { Projet } from "./donnees.ts";
@@ -9,7 +9,6 @@ export const TOMES: Projet[] = [
   {
     id: "personadle",
     nom: "PersonaDLE",
-    univers: true,
     annee: "2025 →",
     contexte: "perso",
     domaine: "web",
@@ -61,7 +60,6 @@ export const TOMES: Projet[] = [
   {
     id: "grimoire",
     nom: "Grimoire du Cœur",
-    univers: true,
     annee: "2026",
     contexte: "equipe",
     domaine: "traduction",
@@ -114,7 +112,6 @@ export const TOMES: Projet[] = [
   {
     id: "maison",
     nom: "Maison",
-    univers: true,
     annee: "2026",
     contexte: "perso",
     domaine: "systeme",
@@ -156,7 +153,6 @@ export const TOMES: Projet[] = [
   {
     id: "scubanion",
     nom: "Scubanion",
-    univers: true,
     annee: "2026",
     contexte: "universite",
     domaine: "mobile",
@@ -203,7 +199,6 @@ export const TOMES: Projet[] = [
   {
     id: "viscocrowd",
     nom: "ViscoCrowd",
-    univers: true,
     annee: "2026",
     contexte: "universite",
     domaine: "science",
@@ -250,7 +245,6 @@ export const TOMES: Projet[] = [
   {
     id: "kagami",
     nom: "Kagami",
-    univers: true,
     annee: "2026",
     contexte: "perso",
     domaine: "web",
@@ -294,7 +288,6 @@ export const TOMES: Projet[] = [
   {
     id: "jojo-arena",
     nom: "JoJo Arena",
-    univers: true,
     annee: "2026",
     contexte: "perso",
     domaine: "jeu",
@@ -337,7 +330,6 @@ export const TOMES: Projet[] = [
   {
     id: "tecoutes-ca",
     nom: "T'écoutes ça ?",
-    univers: true,
     annee: "2026",
     contexte: "equipe",
     domaine: "web",
@@ -381,7 +373,6 @@ export const TOMES: Projet[] = [
   {
     id: "five-nights-at-fabron",
     nom: "Five Nights at Fabron",
-    univers: true,
     annee: "2026",
     contexte: "universite",
     domaine: "jeu",
@@ -428,7 +419,6 @@ export const TOMES: Projet[] = [
   {
     id: "persona-grub-themes",
     nom: "Persona GRUB Themes",
-    univers: true,
     annee: "2025 →",
     contexte: "perso",
     domaine: "systeme",

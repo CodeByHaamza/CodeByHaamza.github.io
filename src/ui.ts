@@ -2,6 +2,7 @@
 // apparition au defilement, et le menage quand on quitte une page.
 
 import { LIENS, type Bi, type Langue } from "./contenu/donnees";
+import { logoDe } from "./contenu/logos";
 
 /* ------------------------------------------------------- elements */
 
@@ -54,9 +55,16 @@ export function image(
   return i;
 }
 
-export function puces(items: readonly string[]): HTMLUListElement {
-  const ul = el("ul", "puces");
-  for (const x of items) ul.append(el("li", undefined, x));
+/** Le logo d'une techno sur une petite vignette claire : il se lit dans
+ * tous les univers. Decoratif, le nom est toujours ecrit a cote. */
+export function logo(techno: string): HTMLElement | null {
+  const f = logoDe(techno);
+  return f ? bloc("span", "logo", image(`/img/logos/${f}`, "", 24, 24)) : null;
+}
+
+export function puces(items: readonly string[], classe = ""): HTMLUListElement {
+  const ul = el("ul", `puces ${classe}`.trim());
+  for (const x of items) ul.append(bloc("li", "", logo(x), x));
   return ul;
 }
 
@@ -81,6 +89,17 @@ export function figer(v: boolean): void {
   arrete = v;
 }
 export const tempsArrete = (): boolean => arrete;
+
+/* ------------------------------------------------- l'arrivee */
+
+let reprise = false;
+/** Vrai quand la meme page revient dans l'autre langue. */
+export function reprendre(v: boolean): void {
+  reprise = v;
+}
+export const enReprise = (): boolean => reprise;
+/** Les entrees en scene se jouent quand on arrive, pas quand on traduit. */
+export const arrivee = (): boolean => !reprise && !calme();
 
 /* --------------------------------------------- quitter une page */
 
@@ -165,7 +184,7 @@ export function reveler<T extends HTMLElement>(n: T, rang = 0): T {
 
 export function brancherRevelations(racine: ParentNode): void {
   const blocs = [...racine.querySelectorAll<HTMLElement>(".rev")];
-  if (calme()) {
+  if (!arrivee()) {
     for (const b of blocs) b.classList.add("vu");
     return;
   }
@@ -185,7 +204,7 @@ export function brancherRevelations(racine: ParentNode): void {
 export function compteur(cible: HTMLElement, valeur: number, l: Langue): void {
   const fmt = (n: number) => n.toLocaleString(l === "fr" ? "fr-FR" : "en-US");
   cible.textContent = fmt(valeur);
-  if (calme()) return;
+  if (!arrivee()) return;
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     io.disconnect();
@@ -230,7 +249,7 @@ export function barreNav(
     nav.append(a);
   }
 
-  const bl = bouton(l === "fr" ? "EN" : "FR", "lien-outil",
+  const bl = bouton(l === "fr" ? "EN" : "FR", "lien-outil bascule",
     () => onLangue(l === "fr" ? "en" : "fr"));
   bl.title = l === "fr" ? "Read in English" : "Lire en français";
   bl.setAttribute("aria-label", bl.title);

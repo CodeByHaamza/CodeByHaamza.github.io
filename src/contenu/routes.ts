@@ -22,8 +22,8 @@ export const ROUTES: Route[] = [
     chemin: "/",
     titre: { fr: "Hamza Karrouchi, développeur full-stack", en: "Hamza Karrouchi, full-stack developer" },
     description: {
-      fr: "Développeur full-stack en alternance à Nice. Un jeu quotidien, des traductions de jeux Persona, un serveur qui parle, une foule simulée : dix projets, dix univers.",
-      en: "Work-study full-stack developer in Nice. A daily game, Persona fan translations, a talking server, a simulated crowd: ten projects, ten worlds.",
+      fr: "Développeur full-stack en alternance à Nice. Un jeu quotidien, des traductions de jeux Persona, un serveur qui parle, une foule simulée : dix-huit projets, chacun son univers.",
+      en: "Work-study full-stack developer in Nice. A daily game, Persona fan translations, a talking server, a simulated crowd: eighteen projects, each its own world.",
     },
     apercu: "accueil",
   },
@@ -82,7 +82,7 @@ export const ROUTES: Route[] = [
     chemin: `/projets/${p.id}`,
     titre: { fr: p.nom, en: p.nom },
     description: p.resume,
-    apercu: p.univers ? p.id : "accueil",
+    apercu: p.id,
   })),
   ...ENTREPRISES.map((e): Route => ({
     chemin: `/parcours/${e.id}`,

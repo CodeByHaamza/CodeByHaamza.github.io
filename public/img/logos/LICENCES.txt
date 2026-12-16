@@ -1,0 +1,7 @@
+Les logos des technologies viennent de deux jeux d'icones libres :
+
+- Devicon, licence MIT, copyright (c) 2015 konpa, https://devicon.dev
+- Simple Icons, licence CC0, https://simpleicons.org
+
+c, sql, terminal, test, phpunit, cartouche, pygame sont dessines pour ce site.
+Les marques appartiennent a leurs proprietaires.

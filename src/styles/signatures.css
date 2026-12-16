@@ -222,8 +222,3 @@ body[data-univers="kagami"] .galerie figure { max-width: 840px; }
 .grub-option[aria-selected="true"] small { color: #fff; }
 .grub-aide { margin-top: 12px; color: #b9bdc9; font-size: 14px; }
 @media (hover: none) { .grub-aide { display: none; } }
-
-/* ----------------------------------------------- jeu de la vie */
-.vie-toile { width: 100%; cursor: crosshair; touch-action: pan-y; }
-.vie-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
-.vie-gen { margin-left: auto; color: var(--doux); font-variant-numeric: tabular-nums; }

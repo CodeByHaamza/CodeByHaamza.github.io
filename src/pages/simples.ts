@@ -6,21 +6,33 @@ import {
 } from "../contenu/donnees";
 import { EQUIPES, RELEVE } from "../contenu/equipes";
 import { PROJETS, trouver } from "../contenu/projets";
-import { bloc, bouton, dire, el, image, lien, puces, reveler } from "../ui";
+import { bloc, bouton, dire, el, image, lien, logo, puces, reveler } from "../ui";
 import { CONTEXTES } from "./projet";
 
 /* ------------------------------------------------------ projets */
 
 function carte(p: Projet, l: Langue): HTMLElement {
-  const a = lien(`/projets/${p.id}`, "", p.univers ? "carte carte-univers" : "carte");
-  a.dataset.univers = p.univers ? p.id : "base";
+  const a = lien(`/projets/${p.id}`, "", "carte");
+  a.dataset.univers = p.id;
+  const technos = el("span", "carte-technos");
+  technos.setAttribute("aria-hidden", "true");
+  // Cinq au plus, et jamais deux fois la meme image.
+  const vus = new Set<string | undefined>();
+  for (const t of p.pile) {
+    const v = logo(t);
+    const src = v?.querySelector("img")?.src;
+    if (!v || vus.has(src) || vus.size === 5) continue;
+    vus.add(src);
+    v.title = t;
+    technos.append(v);
+  }
   a.append(
-    bloc("span", "carte-image", p.couverture
-      ? image(p.couverture, "", 640, 400) : el("span", "carte-mot", p.mot?.[l] ?? p.nom)),
+    bloc("span", "carte-image", image(p.couverture, "", 640, 400)),
     bloc("span", "carte-corps",
       el("strong", "carte-nom", p.nom),
       el("span", "carte-resume", p.resume[l]),
-      el("span", "carte-meta", `${CONTEXTES[p.contexte][l]}, ${p.annee}`)));
+      bloc("span", "carte-pied",
+        el("span", "carte-meta", `${CONTEXTES[p.contexte][l]}, ${p.annee}`), technos)));
   return a;
 }
 
@@ -51,8 +63,8 @@ export function pageProjets(l: Langue): HTMLElement {
   return bloc("section", "section page-simple",
     el("h1", "titre-page", dire(l, "Projets", "Projects")),
     el("p", "intro", dire(l,
-      "Les grands ont leur propre univers. Les autres ont une fiche, avec la même honnêteté : le problème, ce qui a été fait, et ce qui a coûté cher.",
-      "The big ones have their own world. The others have a sheet, just as honest: the problem, what was done, and what it cost.")),
+      "Chacun a son univers, et un morceau à essayer dans la page. Derrière, la même honnêteté : le problème, ce qui a été fait, et ce qui a coûté cher.",
+      "Each has its own world, and a piece of it to try on the page. Behind that, the same honesty: the problem, what was done, and what it cost.")),
     bloc("div", "filtres-barre", barre, compte), grille);
 }
 
@@ -136,7 +148,7 @@ export function pageMoi(l: Langue): HTMLElement {
     return dl;
   };
   const pile = el("div", "moi-pile");
-  for (const c of PILE) pile.append(bloc("div", "", el("h3", undefined, c.cat[l]), puces(c.items)));
+  for (const c of PILE) pile.append(bloc("div", "", el("h3", undefined, c.cat[l]), puces(c.items, "autocollants")));
 
   return bloc("div", "moi",
     bloc("section", "moi-tete", face,

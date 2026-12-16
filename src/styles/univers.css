@@ -37,12 +37,9 @@
 .u-suivant-accroche { font-size: 19px; }
 .u-suivant:hover .u-suivant-nom { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
 
-/* Les fiches simples */
-.fiche-apercu img { width: 100%; }
 .fiche-images { display: grid; gap: 22px; align-items: start; }
 @media (min-width: 760px) { .fiche-images { grid-template-columns: 3.4fr 1fr; } }
 .fiche-images img { width: 100%; border-radius: var(--rayon); }
-.fiche .u-titre { font-size: clamp(46px, 8.6vw, 124px); font-stretch: 80%; letter-spacing: -.012em; }
 
 /* ------------------------------------------------- PersonaDLE */
 [data-univers="personadle"] {

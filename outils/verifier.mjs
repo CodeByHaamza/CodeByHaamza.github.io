@@ -2,11 +2,13 @@
 //
 // Le workflow deploie tous les matins sans personne devant l'ecran : ce
 // fichier est le seul relecteur. Il verifie les adresses, les titres, les
-// images citees, et qu'aucun numero de telephone ni adresse de reseau
+// images citees, les logos, et qu'aucun numero de telephone ni adresse de reseau
 // local ne part en ligne.
 
 import { access, readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
+import { logoDe } from "../src/contenu/logos.ts";
+import { PROJETS } from "../src/contenu/projets.ts";
 import { REDIRECTIONS, ROUTES } from "../src/contenu/routes.ts";
 
 const DIST = "dist";
@@ -32,7 +34,7 @@ for (const r of ROUTES) {
 for (const de of Object.keys(REDIRECTIONS)) {
   if (!(await existe(join(DIST, de, "index.html")))) fautes.push(`ancienne adresse perdue : ${de}`);
 }
-for (const f of ["404.html", "sitemap.xml", "favicon.svg"]) {
+for (const f of ["404.html", "sitemap.xml", "favicon.svg", "favicon.ico", "apple-touch-icon.png"]) {
   if (!(await existe(join(DIST, f)))) fautes.push(`fichier absent : ${f}`);
 }
 
@@ -44,7 +46,16 @@ for (const c of cites) {
   if (!(await existe(join(DIST, c)))) fautes.push(`cite mais absent : ${c}`);
 }
 
-// 3. Rien de prive dans ce qui part en ligne.
+// 3. Chaque techno d'un projet a son logo, et chaque carte son image.
+for (const p of PROJETS) {
+  if (!(await existe(join(DIST, p.couverture)))) fautes.push(`couverture absente : ${p.id}`);
+  for (const t of p.pile) {
+    const logo = logoDe(t);
+    if (!logo || !(await existe(join(DIST, "img/logos", logo)))) fautes.push(`logo absent : ${t} (${p.id})`);
+  }
+}
+
+// 4. Rien de prive dans ce qui part en ligne.
 const PRIVE = [
   ["numero de telephone", /(?:\+33\s?|\b0)[67](?:[ .-]?\d{2}){4}\b/],
   ["adresse de reseau local", /\b(?:192\.168|10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b/],

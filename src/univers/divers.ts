@@ -1,7 +1,7 @@
-// Les signatures courtes : T'ecoutes ca, GRUB, et le jeu de la vie.
+// Les signatures courtes : T'ecoutes ca et GRUB.
 
 import type { Langue } from "../contenu/donnees";
-import { bloc, boucle, bouton, calme, dire, el, image } from "../ui";
+import { bloc, dire, el, image } from "../ui";
 
 /* -------------------------------------------------- T'ecoutes ca */
 
@@ -100,81 +100,3 @@ export const grub = {
             "Use the ↑ and ↓ keys to change the line.")))));
   },
 };
-
-/* ------------------------------------------------ jeu de la vie */
-
-/** La meme regle que le projet en C : B3/S23, bords rejoints. */
-export function vie(l: Langue): HTMLElement {
-  const C = 72;
-  const R = 40;
-  let g = new Uint8Array(C * R);
-  const toile = el("canvas", "vie-toile");
-  toile.width = C * 12;
-  toile.height = R * 12;
-  toile.setAttribute("role", "img");
-  toile.setAttribute("aria-label", dire(l, "Le jeu de la vie, clique pour dessiner des cellules", "Game of Life, click to draw cells"));
-  const ctx = toile.getContext("2d")!;
-  const gen = el("span", "vie-gen");
-  let n = 0;
-  let joue = !calme();
-  let cumul = 0;
-
-  const semer = () => {
-    g = Uint8Array.from({ length: C * R }, () => (Math.random() < 0.24 ? 1 : 0));
-    n = 0;
-  };
-  const avancer = () => {
-    const s = new Uint8Array(C * R);
-    for (let y = 0; y < R; y += 1) {
-      for (let x = 0; x < C; x += 1) {
-        let v = 0;
-        for (let dy = -1; dy <= 1; dy += 1) {
-          for (let dx = -1; dx <= 1; dx += 1) {
-            if (dx || dy) v += g[((y + dy + R) % R) * C + ((x + dx + C) % C)];
-          }
-        }
-        s[y * C + x] = v === 3 || (v === 2 && g[y * C + x]) ? 1 : 0;
-      }
-    }
-    g = s;
-    n += 1;
-  };
-  const dessiner = () => {
-    ctx.fillStyle = "#0b0f0c";
-    ctx.fillRect(0, 0, toile.width, toile.height);
-    ctx.fillStyle = "#7cfc9a";
-    let vivantes = 0;
-    for (let i = 0; i < g.length; i += 1) {
-      if (!g[i]) continue;
-      vivantes += 1;
-      ctx.fillRect((i % C) * 12 + 1, Math.floor(i / C) * 12 + 1, 10, 10);
-    }
-    gen.textContent = dire(l, `génération ${n}, ${vivantes} cellules`, `generation ${n}, ${vivantes} cells`);
-  };
-  semer();
-  boucle(toile, (dt) => {
-    cumul += dt;
-    if (joue && cumul > 0.09) { cumul = 0; avancer(); }
-    dessiner();
-  });
-
-  const peindre = (ev: PointerEvent) => {
-    const r = toile.getBoundingClientRect();
-    const x = Math.floor(((ev.clientX - r.left) / r.width) * C);
-    const y = Math.floor(((ev.clientY - r.top) / r.height) * R);
-    if (x >= 0 && y >= 0 && x < C && y < R) g[y * C + x] = 1;
-  };
-  toile.addEventListener("pointerdown", peindre);
-  toile.addEventListener("pointermove", (ev) => { if (ev.buttons) peindre(ev); });
-
-  const marche = bouton(joue ? "Pause" : dire(l, "Lecture", "Play"), "btn", () => {
-    joue = !joue;
-    marche.textContent = joue ? "Pause" : dire(l, "Lecture", "Play");
-  });
-  return bloc("section", "signature vie",
-    toile,
-    bloc("div", "vie-barre", marche,
-      bouton(dire(l, "Une étape", "One step"), "btn", avancer),
-      bouton(dire(l, "Tout effacer", "Clear"), "btn", () => { g.fill(0); n = 0; }),
-      bouton(dire(l, "Semer au hasard", "Random seed"), "btn", semer), gen));
-}

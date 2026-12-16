@@ -204,7 +204,8 @@
 .chiffres dt { color: var(--doux); }
 .langages { display: grid; gap: 4px 40px; margin-bottom: 18px; }
 @media (min-width: 760px) { .langages { grid-template-columns: 1fr 1fr; } }
-.langages li { display: grid; grid-template-columns: 96px 1fr 56px; gap: 14px; align-items: center; }
+.langages li { display: grid; grid-template-columns: 136px 1fr 56px; gap: 14px; align-items: center; }
+.langage-nom { display: flex; align-items: center; gap: 10px; }
 .langage-piste { height: 8px; background: linear-gradient(90deg, var(--accent) var(--part), var(--fond-2) var(--part)); }
 .langage-part { color: var(--doux); font-size: 14.5px; text-align: right; font-variant-numeric: tabular-nums; }
 
@@ -230,14 +231,14 @@
 .carte:hover { transform: translateY(-5px); }
 .carte-image { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: color-mix(in srgb, var(--fond) 60%, #000); }
 .carte-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--doux-depart); }
-.carte-image img[src$=".svg"] { object-fit: contain; padding: 12px; }
 .carte[href$="tecoutes-ca"] img { object-position: 50% 10%; }
 .carte:hover .carte-image img { transform: scale(1.04); }
-.carte-mot { display: grid; place-items: center; height: 100%; padding: 20px; background: var(--accent); color: var(--sur-accent); font: 800 clamp(38px, 3.9vw, 56px)/1 var(--titre-font); font-stretch: 78%; text-align: center; text-wrap: balance; }
 .carte-corps { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 20px 22px 22px; }
 .carte-nom { font: var(--univers-style) var(--univers-graisse) 27px/1.05 var(--univers-font); letter-spacing: var(--univers-espace); }
 .carte-resume { color: var(--doux); line-height: 1.5; }
-.carte-meta { margin-top: auto; padding-top: 8px; color: var(--faible); font-size: 14.5px; }
+.carte-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: auto; padding-top: 10px; }
+.carte-meta { color: var(--faible); font-size: 14.5px; }
+.carte-technos { display: flex; gap: 5px; font-size: 15.5px; }
 
 /* ---------------------------------------------------- equipes */
 

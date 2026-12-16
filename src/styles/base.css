@@ -168,8 +168,17 @@ main:focus { outline: none; }
 .btn-plein { border-color: var(--accent); background: var(--accent); color: var(--sur-accent); }
 .btn-plein:hover { border-color: var(--accent-clair); background: var(--accent-clair); color: var(--sur-accent); }
 
-.puces { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.puces li { color: var(--doux); }
+/* Chaque techno avec son logo, sur une vignette de papier : il se lit aussi
+   bien sur le noir du terminal que sur le jaune de ZipGuard. */
+.logo { display: inline-grid; flex: none; place-items: center; width: 1.75em; height: 1.75em; padding: .23em; border-radius: .38em; background: #f6f4ee; box-shadow: 0 0 0 1px rgba(12, 15, 22, .14); vertical-align: -.5em; }
+.logo img { width: 100%; height: 100%; object-fit: contain; }
+.puces { display: flex; flex-wrap: wrap; gap: 9px 20px; }
+.puces li { display: flex; align-items: center; gap: 9px; color: var(--doux); }
+.autocollants { gap: 12px 24px; }
+.autocollants .logo { font-size: 1.25em; transition: transform .3s var(--doux-depart); }
+.autocollants li:nth-child(3n + 1) .logo { transform: rotate(-5deg); }
+.autocollants li:nth-child(3n) .logo { transform: rotate(4deg); }
+.autocollants li:hover .logo { transform: rotate(0) scale(1.22); }
 
 /* ------------------------------------------- mise en page */
 
@@ -214,13 +223,47 @@ main:focus { outline: none; }
 
 ::view-transition-old(root) { animation: .16s ease-in both sort; }
 ::view-transition-new(root) { animation: .34s var(--doux-depart) both entre; }
+/* D'une langue a l'autre (traduction.ts) : un rideau de lettres traverse
+   l'ecran. Le bord de la nouvelle page suit le milieu du rideau, les deux
+   avancent du meme pas. */
+.rideau {
+  --largeur: 152px;
+  position: fixed;
+  z-index: 200;
+  inset: 0 auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: var(--largeur);
+  overflow: hidden;
+  background: var(--accent);
+  color: var(--sur-accent);
+  font: 700 27px/40px var(--titre-font);
+  text-align: center;
+  white-space: pre;
+  pointer-events: none;
+  view-transition-name: rideau;
+}
+.rideau span:nth-child(2), .rideau span:nth-child(3) { opacity: .62; }
+.rideau strong { position: absolute; inset: 50% 0 auto; padding: 12px 0; transform: translateY(-50%); background: var(--texte); color: var(--fond); font: 800 84px/.9 var(--titre-font); font-stretch: 76%; }
+[data-traduit]::view-transition-old(root) { animation: .95s both reste; }
+[data-traduit]::view-transition-new(root) { animation: .95s cubic-bezier(.6, .05, .3, 1) both devoile-en; }
+[data-traduit]::view-transition-group(rideau) { animation: .95s cubic-bezier(.6, .05, .3, 1) both passe; }
+[data-traduit]::view-transition-new(rideau), [data-traduit]::view-transition-old(rideau) { animation: none; height: 100%; }
+[data-traduit="fr"]::view-transition-new(root) { animation-name: devoile-fr; }
+[data-traduit="fr"]::view-transition-group(rideau) { animation-name: repasse; }
+@keyframes reste { from, to { opacity: 1; } }
+@keyframes passe { from { transform: translateX(-152px); } to { transform: translateX(100vw); } }
+@keyframes repasse { from { transform: translateX(100vw); } to { transform: translateX(-152px); } }
+@keyframes devoile-en { from { clip-path: inset(0 calc(100% + 76px) 0 0); } to { clip-path: inset(0 -76px 0 0); } }
+@keyframes devoile-fr { from { clip-path: inset(0 0 0 calc(100% + 76px)); } to { clip-path: inset(0 0 0 -76px); } }
+
 @keyframes sort { to { opacity: 0; } }
 @keyframes entre { from { opacity: 0; transform: translateY(14px); } }
 
 @media (max-width: 760px) {
   .entete-inner { flex-wrap: wrap; padding-block: 10px 4px; }
-  .nav { order: 3; width: 100%; justify-content: space-between; }
-  .nav a { padding: 8px 0; font-size: 15px; }
+  .nav { order: 3; width: 100%; justify-content: space-between; gap: 6px; }
+  .nav a { padding: 8px 0; font-size: clamp(14px, 4.2vw, 15px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

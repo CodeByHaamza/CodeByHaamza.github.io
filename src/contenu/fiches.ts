@@ -1,4 +1,5 @@
-// Les projets sans univers : une fiche simple, la meme trame pour tous.
+// Les projets qui n'ont pas de tome sur l'etagere. Ils ont leur univers
+// comme les autres (src/univers/, src/styles/fiches.css).
 
 import type { Projet } from "./donnees.ts";
 
@@ -85,7 +86,7 @@ export const FICHES: Projet[] = [
       },
       preuve: { fr: "Livré en fin de 2e année, code public.", en: "Delivered at the end of second year, public code." },
     },
-    couverture: "/img/univ/flowstation.svg",
+    couverture: "/img/univ/flowstation.webp",
     code: "https://github.com/CodeByHaamza/flowstation-erp",
   },
   {
@@ -120,7 +121,7 @@ export const FICHES: Projet[] = [
       },
       preuve: { fr: "Projet rendu, code public.", en: "Delivered, public code." },
     },
-    couverture: "/img/univ/socialflow.svg",
+    couverture: "/img/univ/socialflow.webp",
     code: "https://github.com/CodeByHaamza/reseausocial-sae301",
   },
   {
@@ -155,7 +156,7 @@ export const FICHES: Projet[] = [
       },
       preuve: { fr: "Projet rendu, code public.", en: "Delivered, public code." },
     },
-    couverture: "/img/univ/elibrary.svg",
+    couverture: "/img/univ/e-library.webp",
     code: "https://github.com/CodeByHaamza/sae-e-library",
   },
   {
@@ -167,8 +168,8 @@ export const FICHES: Projet[] = [
     pile: ["C11", "ncurses", "Make"],
     accroche: { fr: "Deux règles, et ça se met à vivre", en: "Two rules, and it comes alive" },
     resume: {
-      fr: "Le jeu de la vie de Conway dans un terminal, en C. Celui de cette page est jouable : clique dans la grille.",
-      en: "Conway's Game of Life in a terminal, in C. The one on this page is playable: click the grid.",
+      fr: "Le jeu de la vie de Conway dans un terminal, en C. Celui de cette page est jouable, même le titre est vivant.",
+      en: "Conway's Game of Life in a terminal, in C. The one on this page is playable, even the title is alive.",
     },
     etude: {
       probleme: {
@@ -220,8 +221,7 @@ export const FICHES: Projet[] = [
       },
       preuve: { fr: "Code, cours et documentation publics.", en: "Public code, lesson and documentation." },
     },
-    couverture: "",
-    mot: { fr: "3 Ko → 10 Go", en: "3 KB → 10 GB" },
+    couverture: "/img/univ/zipguard.webp",
     code: "https://github.com/Picsou06/zipguard",
   },
   {
@@ -254,8 +254,7 @@ export const FICHES: Projet[] = [
         en: "I use it every session. Ranks go from Mob to Toji, and no, I will not tell you mine.",
       },
     },
-    couverture: "",
-    mot: { fr: "Mob → Toji", en: "Mob → Toji" },
+    couverture: "/img/univ/suivi-muscu.webp",
   },
   {
     id: "bot-personadle",
@@ -284,8 +283,7 @@ export const FICHES: Projet[] = [
       },
       preuve: { fr: "En service sur le Discord du jeu.", en: "Running on the game's Discord." },
     },
-    couverture: "",
-    mot: { fr: "Podium du dimanche", en: "Sunday podium" },
+    couverture: "/img/univ/bot-personadle.webp",
     liens: [
       { nom: { fr: "Le Discord du jeu", en: "The game's Discord" }, url: "https://discord.gg/wpMdGGDp3y" },
     ],

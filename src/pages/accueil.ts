@@ -10,7 +10,7 @@ import { defile } from "../univers/maison";
 import { sequence } from "../univers/jojo";
 import { compagnon } from "../univers/scubanion";
 import { simulation } from "../univers/viscocrowd";
-import { bloc, compteur, dire, el, image, lien, reveler } from "../ui";
+import { bloc, compteur, dire, el, image, lien, logo, reveler } from "../ui";
 import { piece } from "./piece";
 
 /* ------------------------------------------------------ l'etagere */
@@ -136,7 +136,7 @@ function chiffres(l: Langue): HTMLElement {
   const max = Math.max(...stats.langages.map((x) => x.part), 1);
   for (const x of stats.langages) {
     const li = bloc("li", "",
-      el("span", "langage-nom", x.nom === "autres" ? dire(l, "autres", "others") : x.nom),
+      bloc("span", "langage-nom", logo(x.nom), x.nom === "autres" ? dire(l, "autres", "others") : x.nom),
       el("span", "langage-piste"),
       el("span", "langage-part", `${x.part.toLocaleString(l === "fr" ? "fr-FR" : "en-US", { maximumFractionDigits: 1 })} %`));
     li.style.setProperty("--part", `${(x.part / max) * 100}%`);

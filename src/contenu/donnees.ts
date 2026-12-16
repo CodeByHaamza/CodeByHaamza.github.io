@@ -18,8 +18,6 @@ export type Domaine =
 export interface Projet {
   id: string;
   nom: string;
-  /** Les projets a univers ont leur page habillee et leur tome. */
-  univers?: boolean;
   annee: string;
   contexte: Contexte;
   domaine: Domaine;
@@ -33,9 +31,7 @@ export interface Projet {
   equipe?: string[];
   faits?: { v: string; n: Bi }[];
   etude: { probleme: Bi; approche: Bi; difficile: Bi; preuve: Bi };
-  /** Vide : la carte affiche `mot` a la place. */
   couverture: string;
-  mot?: Bi;
   code?: string;
   demo?: string;
   liens?: { nom: Bi; url: string }[];

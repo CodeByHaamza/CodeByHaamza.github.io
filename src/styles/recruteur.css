@@ -7,19 +7,73 @@
 }
 
 .presse { max-width: var(--large); margin: 0 auto; padding: clamp(6px, 1.4vw, 20px) var(--marge) clamp(36px, 5vw, 70px); }
-.presse-tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; border-bottom: 6px solid var(--texte); }
+.presse-tete { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; padding-bottom: 6px; }
+.presse-tete::after { content: ""; position: absolute; inset: auto 0 0; border-bottom: 6px solid var(--texte); transform-origin: 0 50%; }
 .presse-titre { padding-bottom: .12em; font-size: clamp(50px, 10.2vw, 150px); font-stretch: 76%; letter-spacing: -.014em; line-height: .88; }
 /* La largeur de deux chiffres, reservee : le titre ne bouge pas. */
 .presse-chrono { display: inline-block; min-width: 1.04em; color: var(--accent); font-variant-numeric: tabular-nums; text-align: center; }
-.presse-face { flex: none; width: clamp(92px, 12vw, 168px); aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; }
+.presse-mot { display: inline-block; }
+.presse-mot > span { display: inline-block; }
+
+/* Le chronometre, pose sur le trait. --reste va de 1 a 0 en trente secondes :
+   l'anneau se vide, l'aiguille fait le tour, ma photo reste droite. */
+@property --reste { syntax: "<number>"; inherits: true; initial-value: 1; }
+.montre { position: relative; flex: none; width: clamp(min(112px, 28.6vw), 13.2vw, 188px); aspect-ratio: 1; margin: 10px clamp(0px, 1vw, 14px) -2px 0; transition: --reste 1s linear; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.montre > span { position: absolute; border-radius: 50%; }
+.montre-bouton { inset: -13% 41% auto; height: 20%; border-radius: 4px !important; background: linear-gradient(90deg, transparent 22%, var(--texte) 22% 78%, transparent 78%), linear-gradient(var(--texte), var(--texte)) 0 0 / 100% 48% no-repeat; }
+.montre-anneau {
+  inset: 0;
+  border: 5px solid var(--texte);
+  background:
+    repeating-conic-gradient(from -.7deg, var(--texte) 0 1.4deg, transparent 1.4deg 12deg),
+    conic-gradient(var(--fond-2) calc((1 - var(--reste)) * 360deg), var(--accent) 0);
+}
+.montre-photo { inset: 14%; overflow: hidden; border: 4px solid var(--texte); background: #6d0712; }
+.montre-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.montre-aiguille { inset: 0 calc(50% - 4px); transform: rotate(calc((1 - var(--reste)) * 360deg)); }
+.montre-aiguille::before { content: ""; position: absolute; inset: -1% 0 auto; height: 17%; border-radius: 4px; background: #d3202b; box-shadow: 0 0 0 2px var(--fond); }
+.montre.sonne { animation: sonne .16s linear 6; }
+@keyframes sonne { 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+
+/* L'arrivee : le trait se tire, le titre monte, le chrono tombe dessus,
+   rebondit, se remonte ; puis les reponses. Une seconde et demie en tout. */
+.presse.arrive .presse-tete::after { animation: trait .45s cubic-bezier(.7, 0, .2, 1) both; }
+.presse.arrive .presse-mot { overflow: clip; overflow-clip-margin: .02em; }
+.presse.arrive .presse-mot > span { animation: monte .5s .12s var(--doux-depart) both; }
+.presse.arrive .presse-mot:nth-child(2) > span { animation-delay: .2s; }
+.presse.arrive .presse-mot:nth-child(3) > span { animation-delay: .28s; }
+.presse.arrive .montre { animation: tombe .62s .1s both, remonte .52s .62s ease-out backwards; }
+.presse.arrive .montre.sonne { animation: sonne .16s linear 6; }
+.presse.arrive .montre-bouton { animation: clic .2s .6s both; }
+.presse.arrive :is(.presse-fiche > div, .presse-preuves > div, .actions, .presse-mail, .presse-sous, .presse-projet) { animation: pose .42s calc(.42s + var(--rang, 0) * 42ms) var(--doux-depart) both; }
+.presse.arrive .presse-preuves dd { transform-origin: 0 100%; animation: grossit .5s calc(.75s + var(--rang, 0) * 42ms) cubic-bezier(.2, 1.7, .4, 1) both; }
+@keyframes trait { from { transform: scaleX(0); } }
+@keyframes monte { from { transform: translateY(105%); } }
+@keyframes tombe {
+  0% { transform: translateY(-190%) rotate(var(--penche, -15deg)); animation-timing-function: cubic-bezier(.5, 0, 1, .7); }
+  52% { transform: translateY(0) scale(1.06, .92); animation-timing-function: cubic-bezier(0, .5, .5, 1); }
+  72% { transform: translateY(-13%) rotate(5deg); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+  88% { transform: translateY(0) scale(1.02, .98); }
+}
+@keyframes remonte { from { --reste: 0; } }
+@keyframes clic { 50% { transform: translateY(38%); } }
+@keyframes pose { from { opacity: 0; transform: translateY(14px); } }
+@keyframes grossit { from { transform: scale(.3); } }
 
 .presse-corps { display: grid; gap: 22px clamp(30px, 5vw, 80px); }
 .presse-fiche > div { display: grid; gap: 0 24px; padding: 13px 0; border-bottom: 1px solid var(--bord); }
 .presse-fiche dt { color: var(--faible); }
 .presse-fiche dd { display: grid; }
 .presse-fiche strong { font: 700 clamp(20px, 1.9vw, 26px)/1.2 var(--titre-font); letter-spacing: -.02em; text-wrap: balance; }
-.presse-fiche dd span { color: var(--doux); font-size: 16px; line-height: 1.45; text-wrap: balance; }
-@media (min-width: 560px) { .presse-fiche > div { grid-template-columns: 150px 1fr; align-items: baseline; } }
+.presse-fiche strong .logo { font-size: .86em; margin-left: .15em; }
+.presse-pile { gap: 6px 13px; }
+.presse-pile li { gap: 7px; color: var(--texte); font: 700 clamp(20px, 1.5vw, 22px)/1.2 var(--titre-font); letter-spacing: -.02em; }
+.presse-pile .logo { font-size: .86em; }
+.presse-pile-2 { gap: 4px 16px; margin-top: 8px; }
+.presse-pile-2 li { gap: 7px; font-size: 16px; }
+.presse-pile-2 .logo { font-size: .92em; }
+.presse-fiche dd > span { color: var(--doux); font-size: 16px; line-height: 1.45; text-wrap: balance; }
+@media (min-width: 560px) { .presse-fiche > div { grid-template-columns: 128px 1fr; align-items: baseline; } }
 
 .presse-cote { display: flex; flex-direction: column; gap: 20px; }
 .presse-preuves { display: grid; }
@@ -41,13 +95,17 @@
 
 .contact-presse { margin-top: 22px; }
 
+/* Sur un grand ecran, la montre a la place de tomber plus penchee. */
+@media (min-width: 560px) { .montre { --penche: -26deg; } }
+
 @media print {
   @page { size: A4; margin: 12mm; }
   .entete, .pied, .saut { display: none; }
   body[data-univers="recruteur"] { --fond: #fff; min-height: 0; font-size: 11pt; }
   .presse { padding: 0; }
   .presse-titre { font-size: 58pt; }
-  .presse-face { width: 30mm; }
+  .montre { --reste: 1 !important; width: 32mm; }
+  .presse *, .presse *::after { animation: none !important; }
   .presse-corps { grid-template-columns: 1fr; gap: 14px; }
   .presse-fiche > div { grid-template-columns: 38mm 1fr; padding: 9px 0; }
   .presse-preuves { grid-template-columns: repeat(3, 1fr); gap: 18px; }

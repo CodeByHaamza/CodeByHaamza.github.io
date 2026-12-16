@@ -2,16 +2,24 @@
 // les couleurs, les lettres, la mise en page, et apporte sa signature.
 
 import type { Contexte, Bi, Langue, Projet } from "../contenu/donnees";
-import { PROJETS, TOMES, trouver } from "../contenu/projets";
+import { PROJETS, trouver } from "../contenu/projets";
+import * as elibrary from "../univers/elibrary";
+import * as eniv from "../univers/eniv";
 import * as fabron from "../univers/fabron";
+import * as flowstation from "../univers/flowstation";
 import * as grimoire from "../univers/grimoire";
 import * as jojo from "../univers/jojo";
 import * as kagami from "../univers/kagami";
 import * as maison from "../univers/maison";
+import * as muscu from "../univers/muscu";
 import * as personadle from "../univers/personadle";
 import * as scubanion from "../univers/scubanion";
+import * as socialflow from "../univers/socialflow";
+import * as velvet from "../univers/velvet";
+import * as vie from "../univers/vie";
 import * as viscocrowd from "../univers/viscocrowd";
-import { grub, tecoutes, vie } from "../univers/divers";
+import * as zipguard from "../univers/zipguard";
+import { grub, tecoutes } from "../univers/divers";
 import { bloc, dire, el, image, lien, nombre, puces, reveler } from "../ui";
 
 interface Univers {
@@ -19,6 +27,8 @@ interface Univers {
   galerie?(l: Langue): HTMLElement;
   /** Un dessin en plus, dans l'en-tete. */
   decor?(l: Langue): HTMLElement;
+  /** Le titre, quand le nom ecrit ne suffit pas. */
+  titre?(l: Langue): Node;
 }
 
 const UNIVERS: Record<string, Univers> = {
@@ -32,7 +42,14 @@ const UNIVERS: Record<string, Univers> = {
   "tecoutes-ca": tecoutes,
   "five-nights-at-fabron": fabron,
   "persona-grub-themes": grub,
-  "jeu-de-la-vie": { signature: vie },
+  eniv,
+  "flowstation-erp": flowstation,
+  socialflow,
+  "e-library": elibrary,
+  "jeu-de-la-vie": vie,
+  zipguard,
+  "suivi-muscu": muscu,
+  "bot-personadle": velvet,
 };
 
 export const CONTEXTES: Record<Contexte, Bi> = {
@@ -69,7 +86,7 @@ function tete(p: Projet, l: Langue): HTMLElement {
     k.setAttribute("aria-hidden", "true");
     titre.append(k, p.nom);
   } else {
-    titre.textContent = p.nom;
+    titre.append(UNIVERS[p.id].titre?.(l) ?? p.nom);
   }
 
   return bloc("header", "u-tete",
@@ -79,7 +96,7 @@ function tete(p: Projet, l: Langue): HTMLElement {
       el("p", "u-resume", p.resume[l]),
       el("p", "u-meta", `${CONTEXTES[p.contexte][l]}, ${p.annee}`),
       actions),
-    UNIVERS[p.id]?.decor?.(l));
+    UNIVERS[p.id].decor?.(l));
 }
 
 function faits(p: Projet, l: Langue): HTMLElement | null {
@@ -126,13 +143,11 @@ function equipe(p: Projet, l: Langue): HTMLElement {
 }
 
 function suivant(p: Projet, l: Langue): HTMLElement {
-  const liste = p.univers ? TOMES : PROJETS.filter((x) => !x.univers);
-  const n = liste[(liste.indexOf(p) + 1) % liste.length];
+  const n = PROJETS[(PROJETS.indexOf(p) + 1) % PROJETS.length];
   const a = lien(`/projets/${n.id}`, "", "u-suivant");
-  a.dataset.univers = n.univers ? n.id : "base";
+  a.dataset.univers = n.id;
   a.append(
-    el("span", "u-suivant-mot", p.univers
-      ? dire(l, "Tome suivant", "Next volume") : dire(l, "Projet suivant", "Next project")),
+    el("span", "u-suivant-mot", dire(l, "Projet suivant", "Next project")),
     el("span", "u-suivant-nom", n.nom),
     el("span", "u-suivant-accroche", n.accroche[l]));
   return a;
@@ -142,15 +157,11 @@ export function pageProjet(id: string, l: Langue): HTMLElement | null {
   const p = trouver(id);
   if (!p) return null;
   const u = UNIVERS[id];
-  const art = el("article", p.univers ? "univers" : "univers fiche");
+  const art = el("article", "univers");
 
   art.append(tete(p, l));
   const corps = el("div", "u-corps");
-  if (u) corps.append(u.signature(l));
-  else if (p.couverture && !p.images) {
-    corps.append(bloc("figure", "fiche-apercu",
-      image(p.couverture, dire(l, `Aperçu de ${p.nom}`, `Preview of ${p.nom}`), 920, 295)));
-  }
+  corps.append(u.signature(l));
   if (p.images) {
     const g = el("div", "fiche-images");
     for (const i of p.images) {
@@ -161,7 +172,7 @@ export function pageProjet(id: string, l: Langue): HTMLElement | null {
   const f = faits(p, l);
   if (f) corps.append(f);
   corps.append(etude(p, l));
-  if (u?.galerie) corps.append(u.galerie(l));
+  if (u.galerie) corps.append(u.galerie(l));
   corps.append(equipe(p, l));
   art.append(corps, suivant(p, l));
   return art;
