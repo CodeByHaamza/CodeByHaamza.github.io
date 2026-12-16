@@ -1,6 +1,6 @@
-// Projets, equipes, contact.
+// Projets, equipes.
 
-import { LIENS, type Bi, type Contexte, type Langue, type Projet } from "../contenu/donnees";
+import type { Bi, Contexte, Langue, Projet } from "../contenu/donnees";
 import { EQUIPES, RELEVE } from "../contenu/equipes";
 import { PROJETS, trouver } from "../contenu/projets";
 import { bloc, bouton, dire, el, image, lien, logo, reveler } from "../ui";
@@ -105,23 +105,4 @@ export function pageEquipes(l: Langue): HTMLElement {
   }
   f.append(el("p", "note", RELEVE[l]));
   return f;
-}
-
-/* ------------------------------------------------------ contact */
-
-export function pageContact(l: Langue): HTMLElement {
-  const liste = el("div", "contacts");
-  LIENS.forEach((x, i) => {
-    const a = lien(x.url, "", "contact");
-    a.append(el("strong", undefined, x.nom), el("span", undefined, x.affiche));
-    liste.append(reveler(a, i));
-  });
-  return bloc("section", "section page-simple",
-    el("h1", "titre-page", dire(l, "Contact", "Contact")),
-    el("p", "intro", dire(l,
-      "Le plus simple reste le mail. Pour parler Persona, JoJo ou serveurs, Discord marche aussi.",
-      "Email is the simplest. To talk Persona, JoJo or servers, Discord works too.")),
-    liste,
-    bloc("p", "note contact-presse", dire(l, "Tu recrutes ? Tout tient ", "Hiring? It all fits "),
-      lien("/recruteur", dire(l, "en 30 secondes", "in 30 seconds"), "lien-texte"), "."));
 }

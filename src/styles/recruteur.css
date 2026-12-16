@@ -93,7 +93,6 @@
 .presse-projet:hover strong { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 900px) { .presse-projets { grid-template-columns: repeat(3, 1fr); } }
 
-.contact-presse { margin-top: 22px; }
 
 /* Sur un grand ecran, la montre a la place de tomber plus penchee. */
 @media (min-width: 560px) { .montre { --penche: -26deg; } }

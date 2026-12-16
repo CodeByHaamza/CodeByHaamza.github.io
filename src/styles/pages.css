@@ -1,4 +1,4 @@
-/* Les pages du socle : accueil, projets, equipes, contact. */
+/* Les pages du socle : accueil, projets, equipes. */
 
 /* ---------------------------------------------------- accueil */
 
@@ -258,11 +258,3 @@
 .u-gens a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 4px; }
 .u-gens a:hover { text-decoration-color: currentColor; }
 .equipe ~ .note { max-width: var(--large); margin: 0 auto; padding: 0 var(--marge) 60px; }
-
-/* ---------------------------------------------------- contact */
-
-.contacts { display: grid; gap: 3px; }
-.contact { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding: 18px 22px; background: var(--fond-2); transition: background .18s, color .18s; }
-.contact strong { font: 800 clamp(28px, 4vw, 48px)/1.05 var(--titre-font); font-stretch: 80%; letter-spacing: -.015em; }
-.contact span { color: var(--doux); overflow-wrap: anywhere; }
-.contact:hover, .contact:hover span { background: var(--accent); color: var(--sur-accent); }

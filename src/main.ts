@@ -28,6 +28,7 @@ import "@fontsource-variable/bodoni-moda/standard-italic.css";
 import "./styles/base.css";
 import "./styles/pages.css";
 import "./styles/moi.css";
+import "./styles/contact.css";
 import "./styles/univers.css";
 import "./styles/signatures.css";
 import "./styles/fiches.css";
@@ -38,7 +39,8 @@ import "./styles/terminal.css";
 
 import { pageAccueil } from "./pages/accueil";
 import { pageMoi } from "./pages/moi";
-import { pageContact, pageEquipes, pageProjets } from "./pages/simples";
+import { pageContact } from "./pages/contact";
+import { pageEquipes, pageProjets } from "./pages/simples";
 import { pageEntreprise, pageParcours } from "./pages/parcours";
 import { pageProjet } from "./pages/projet";
 import { pageRecruteur } from "./pages/recruteur";
