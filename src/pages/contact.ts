@@ -191,7 +191,7 @@ function lettre(l: Langue, timbre: HTMLElement): HTMLElement {
   choisir(1, true);
 
   return bloc("div", "lettre",
-    el("h2", undefined, dire(l, "Ou écris-moi ici", "Or write to me here")), choix, zone,
+    el("h2", undefined, dire(l, "Une lettre déjà commencée", "A letter, already started")), choix, zone,
     el("p", "note", dire(l,
       "Rien ne part d'ici : le bouton ouvre ta messagerie, avec la lettre déjà écrite.",
       "Nothing is sent from here: the button opens your mail app, with the letter already written.")));
