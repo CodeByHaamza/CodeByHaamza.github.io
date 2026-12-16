@@ -1,12 +1,9 @@
-// Projets, equipes, moi, contact.
+// Projets, equipes, contact.
 
-import {
-  A_PROPOS, CV, GOUTS, LANGUES, LIENS, MATERIEL, PILE,
-  type Bi, type Contexte, type Langue, type Projet,
-} from "../contenu/donnees";
+import { LIENS, type Bi, type Contexte, type Langue, type Projet } from "../contenu/donnees";
 import { EQUIPES, RELEVE } from "../contenu/equipes";
 import { PROJETS, trouver } from "../contenu/projets";
-import { bloc, bouton, dire, el, image, lien, logo, puces, reveler } from "../ui";
+import { bloc, bouton, dire, el, image, lien, logo, reveler } from "../ui";
 import { CONTEXTES } from "./projet";
 
 /* ------------------------------------------------------ projets */
@@ -108,66 +105,6 @@ export function pageEquipes(l: Langue): HTMLElement {
   }
   f.append(el("p", "note", RELEVE[l]));
   return f;
-}
-
-/* ---------------------------------------------------------- moi */
-
-const PHOTOS: { id: string; l: number; h: number; alt: Bi }[] = [
-  { id: "dune", l: 1000, h: 1250, alt: { fr: "Debout sur une dune orange", en: "Standing on an orange dune" } },
-  { id: "voiture", l: 747, h: 996, alt: { fr: "Dans une voiture la nuit, derrière une vitre mouillée", en: "In a car at night, behind a wet window" } },
-  { id: "cabine", l: 1000, h: 1333, alt: { fr: "Au téléphone dans une cabine, la nuit", en: "On the phone in a booth, at night" } },
-  { id: "studio-1", l: 864, h: 1152, alt: { fr: "Portrait sur fond rouge, manteau noir", en: "Portrait on a red background, black coat" } },
-  { id: "jardin", l: 1000, h: 1333, alt: { fr: "De dos, devant les jardins d'un palais", en: "From behind, facing a palace garden" } },
-];
-
-export function pageMoi(l: Langue): HTMLElement {
-  const texte = el("div", "moi-texte");
-  for (const para of A_PROPOS[l].join("\n").split("\n\n")) {
-    texte.append(el("p", undefined, para.replace(/\n/g, " ")));
-  }
-  const cv = lien(CV[l], dire(l, "Mon CV en PDF", "My CV as a PDF"), "btn");
-  cv.target = "_blank";
-  texte.append(bloc("div", "actions",
-    lien("/contact", dire(l, "Me contacter", "Contact me"), "btn btn-plein"),
-    lien("/parcours", dire(l, "Mon parcours", "My experience"), "btn"),
-    cv));
-  const face = image("/img/moi/studio-2.webp", dire(l, "Hamza Karrouchi, portrait", "Hamza Karrouchi, portrait"), 864, 1152, "moi-face");
-  face.loading = "eager";
-
-  const photos = el("div", "moi-photos");
-  PHOTOS.forEach((p, i) => photos.append(reveler(image(`/img/moi/${p.id}.webp`, p.alt[l], p.l, p.h), i)));
-
-  const gouts = el("dl", "lignes");
-  for (const g of GOUTS[l]) {
-    const i = g.indexOf("  ");
-    gouts.append(bloc("div", "", el("dt", undefined, g.slice(0, i).trim()), el("dd", undefined, g.slice(i).trim())));
-  }
-  const lignes = (xs: [string, string][]) => {
-    const dl = el("dl", "lignes");
-    for (const [a, b] of xs) dl.append(bloc("div", "", el("dt", undefined, a), el("dd", undefined, b)));
-    return dl;
-  };
-  const pile = el("div", "moi-pile");
-  for (const c of PILE) pile.append(bloc("div", "", el("h3", undefined, c.cat[l]), puces(c.items, "autocollants")));
-
-  return bloc("div", "moi",
-    bloc("section", "moi-tete", face,
-      bloc("div", "moi-intro", el("h1", "titre-page", dire(l, "Salut", "Hi")), texte)),
-    bloc("section", "section", photos),
-    bloc("section", "section",
-      el("h2", undefined, dire(l, "Avec quoi je travaille", "What I work with")), pile),
-    bloc("section", "section duo",
-      bloc("div", "", el("h2", undefined, dire(l, "Loin du code", "Away from the code")), gouts),
-      bloc("figure", "moi-tusk",
-        image("/img/tusk.gif", "Tusk, Steel Ball Run", 220, 220),
-        el("figcaption", undefined, dire(l,
-          "Tusk Act 4. Steel Ball Run est la meilleure partie, pas de débat.",
-          "Tusk Act 4. Steel Ball Run is the best part, no debate.")))),
-    bloc("section", "section duo",
-      bloc("div", "", el("h2", undefined, dire(l, "Sur mon bureau", "On my desk")),
-        lignes(MATERIEL.map((m) => [m.nom[l], m.v[l]]))),
-      bloc("div", "", el("h2", undefined, dire(l, "Je parle", "I speak")),
-        lignes(LANGUES.map((x) => [x.nom[l], x.niveau[l]])))));
 }
 
 /* ------------------------------------------------------ contact */
