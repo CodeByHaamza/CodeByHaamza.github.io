@@ -2,7 +2,7 @@
 
 import type { Langue } from "../contenu/donnees";
 import { ENTREPRISES, FORMATION, type Entreprise } from "../contenu/parcours";
-import { bloc, boucle, calme, dire, el, image, lien, nombre, puces, reveler } from "../ui";
+import { bloc, boucle, bouton, calme, dire, el, image, lien, nombre, puces, reveler } from "../ui";
 
 /* --------------------------------------------------------- la frise */
 
@@ -70,19 +70,72 @@ export function pageParcours(l: Langue): HTMLElement {
 
 /* ------------------------------------------------- les signatures */
 
-/** Ciffreo : le calcul d'avant et celui de maintenant, cote a cote. */
+/** Trois mesures de Ciffreo BFA Studio, en secondes. */
+const MESURES = [
+  { nom: { fr: "Tout afficher", en: "Show everything" }, avant: 46.7, apres: 0.024, fois: "1 900" },
+  { nom: { fr: "Chercher", en: "Search" }, avant: 26.6, apres: 0.096, fois: "275" },
+  { nom: { fr: "Exporter vers Excel", en: "Export to Excel" }, avant: 35, apres: 5.8, fois: "6" },
+];
+
+/** Ciffreo : ma premiere version contre celle d'aujourd'hui, a la vraie vitesse. */
 function ciffreo(l: Langue): HTMLElement {
-  const course = (nom: string, duree: string, classe: string) =>
-    bloc("div", `course ${classe}`, el("span", "course-nom", nom),
-      bloc("span", "course-piste", el("span", "course-part")), el("strong", undefined, duree));
+  const langue = l === "fr" ? "fr-FR" : "en-GB";
+  const duree = (s: number) => s < 1
+    ? `${Math.round(s * 1000)} ms`
+    : `${s.toLocaleString(langue, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s`;
+  const course = (nom: string, classe: string) => {
+    const part = el("span", "course-part");
+    const temps = el("strong", "course-temps");
+    return { part, temps, ligne: bloc("div", `course ${classe}`, el("span", "course-nom", nom), bloc("span", "course-piste", part), temps) };
+  };
+  const avant = course(dire(l, "avant", "before"), "lente");
+  const apres = course(dire(l, "maintenant", "now"), "vive");
+  const fois = el("strong", "course-fois");
+  const mot = el("span", "course-mot");
+  const verdict = bloc("p", "course-verdict", fois, mot);
+  verdict.setAttribute("role", "status");
+
+  let choix = 0;
+  let t = 0;
+  let etape = 0;
+  const dessiner = () => {
+    const m = MESURES[choix];
+    for (const [c, fin] of [[avant, m.avant], [apres, m.apres]] as const) {
+      c.part.style.transform = `scaleX(${Math.min(t / fin, 1)})`;
+      c.temps.textContent = duree(Math.min(t, fin));
+    }
+    const ici = t >= m.avant ? 2 : t >= m.apres ? 1 : 0;
+    if (ici === etape && mot.textContent) return;
+    etape = ici;
+    fois.textContent = ici ? `× ${nombre(m.fois, l)}` : "";
+    mot.textContent = ici === 0 ? dire(l, "C'est parti.", "And they're off.")
+      : ici === 1 ? dire(l, "Le vert a fini. Le rouge y travaille encore.", "Green is done. Red is still working on it.")
+      : dire(l, "Voilà. C'était ça, à chaque fois.", "There. It was like that, every time.");
+  };
+  const partir = (n: number) => {
+    choix = n;
+    t = calme() ? MESURES[n].avant : 0;
+    etape = -1;
+    boutons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
+    dessiner();
+  };
+  const boutons = MESURES.map((m, i) => bouton(m.nom[l], "course-choix", () => partir(i)));
+  const pistes = bloc("div", "courses", avant.ligne, apres.ligne);
+  partir(0);
+  boucle(pistes, (dt) => {
+    if (t >= MESURES[choix].avant) return;
+    t += dt;
+    dessiner();
+  });
+  const groupe = bloc("div", "course-menu", ...boutons);
+  groupe.setAttribute("role", "group");
+  groupe.setAttribute("aria-label", dire(l, "Choisir la mesure", "Pick the measurement"));
   return bloc("section", "signature pro-signature",
-    el("h2", undefined, dire(l, "Le même calcul, avant et après", "The same calculation, before and after")),
-    bloc("div", "courses",
-      course(dire(l, "avant", "before"), dire(l, "plusieurs heures", "several hours"), "lente"),
-      course(dire(l, "maintenant", "now"), dire(l, "quelques secondes", "a few seconds"), "vive")),
-    el("p", "note", dire(l,
-      "Ciffréo BFA Studio, conçu seul en Python. Les barres sont une image, pas une mesure.",
-      "Ciffréo BFA Studio, designed on my own in Python. The bars are an illustration, not a measurement.")));
+    el("h2", undefined, dire(l, "Deux versions, à la vraie vitesse", "Two versions, at real speed")),
+    el("p", "course-intro", dire(l,
+      "La première version de Ciffréo BFA Studio marchait, mais il fallait l'attendre. Voici la même action avant et après mon travail dessus, au temps mesuré.",
+      "The first version of Ciffréo BFA Studio worked, but you had to wait for it. Here is the same action before and after I worked on it, at the measured time.")),
+    groupe, pistes, verdict);
 }
 
 /** Auptimum : huit sources, une seule base. */

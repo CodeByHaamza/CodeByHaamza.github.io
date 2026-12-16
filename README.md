@@ -34,6 +34,7 @@ l'univers visité.
 - **ZipGuard** : trois colis à ouvrir, avec ou sans garde. Simulé, aucune archive n'est créée.
 - **Suivi muscu** : trois curseurs et sept rangs. Les valeurs sont inventées.
 - **Le bot de PersonaDLE** : les huit questions de la Velvet Room.
+- **Ciffréo Bona** : deux versions de mon outil qui font la course, au temps mesuré.
 
 Il y a aussi deux secrets. L'un est dans la pièce de l'accueil, l'autre se tape
 au clavier comme dans un vieux jeu de combat.

@@ -1,6 +1,6 @@
 // Le parcours : entreprises et formation.
 //
-// Regle : rien ici qui ne soit deja sur mon CV. Pas de capture, pas de
+// Regle : rien ici qui ne soit deja sur mon CV, ou un chiffre arrondi publiable. Pas de capture, pas de
 // code, pas de nom de collegue, pas d'outil interne.
 
 import type { Bi } from "./donnees.ts";
@@ -47,22 +47,22 @@ export const ENTREPRISES: Entreprise[] = [
       {
         titre: { fr: "Les comptes multiples", en: "Multiple accounts" },
         texte: {
-          fr: "Un même client professionnel travaille souvent sur plusieurs comptes. Il passe maintenant de l'un à l'autre, et retrouve à chaque fois ses prix, son panier et ses commandes.",
-          en: "The same professional customer often works across several accounts. They can now switch between them, and find their own prices, basket and orders each time.",
+          fr: "Mon plus gros chantier. Un client professionnel passe d'un compte à l'autre, et retrouve à chaque fois ses prix, son panier et ses commandes. J'ai aussi travaillé sur les devis et l'espace des commerciaux.",
+          en: "My biggest piece of work. A trade customer switches between accounts, and finds the right prices, basket and orders each time. I also worked on quotes and on the sales team's area.",
         },
       },
       {
         titre: { fr: "Ciffréo BFA Studio", en: "Ciffréo BFA Studio" },
         texte: {
-          fr: "Un outil en Python, conçu seul, pour un calcul comptable qui prenait plusieurs heures. Il prend maintenant quelques secondes.",
-          en: "A Python tool I designed on my own, for an accounting calculation that used to take several hours. It now takes a few seconds.",
+          fr: "Une application de bureau en Python, conçue seul, pour un calcul comptable annuel. Plusieurs heures sous Excel deviennent quelques secondes, au centime près. Environ 250 tests veillent dessus.",
+          en: "A Python desktop app I designed on my own, for a yearly accounting calculation. Several hours in Excel become a few seconds, right to the cent. About 250 tests watch over it.",
         },
       },
       {
         titre: { fr: "Livrer sans casser", en: "Shipping without breaking" },
         texte: {
-          fr: "Des tests d'intégration, une vérification automatique à chaque envoi, et des livraisons sur Kubernetes.",
-          en: "Integration tests, automatic checks on every push, and deliveries on Kubernetes.",
+          fr: "Plus de 150 modifications relues puis acceptées en huit mois. Des tests d'intégration, une vérification automatique à chaque envoi, et des livraisons sur Kubernetes.",
+          en: "Over 150 changes reviewed and accepted in eight months. Integration tests, automatic checks on every push, and deliveries on Kubernetes.",
         },
       },
     ],
@@ -82,7 +82,7 @@ export const ENTREPRISES: Entreprise[] = [
   {
     id: "auptimum-tp",
     nom: "AUPTIMUM TP",
-    lieu: { fr: "en indépendant, missions ponctuelles", en: "freelance, one-off assignments" },
+    lieu: { fr: "en indépendant, missions ponctuelles", en: "independent, one-off assignments" },
     periode: { fr: "janvier 2025 → aujourd'hui", en: "January 2025 → today" },
     debut: 2025,
     fin: 2027,
