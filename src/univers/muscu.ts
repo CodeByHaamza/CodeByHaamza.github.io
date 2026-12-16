@@ -4,7 +4,7 @@
 // inventees : les miennes restent chez moi.
 
 import type { Bi, Langue } from "../contenu/donnees";
-import { bloc, calme, dire, el, image } from "../ui";
+import { bloc, calme, dire, el, image, surSortie } from "../ui";
 
 interface Rang {
   id: string;
@@ -129,12 +129,33 @@ export function signature(l: Langue): HTMLElement {
   return s;
 }
 
+/** Place (%), taille (px), duree (s), avance dans la boucle, hauteur (px). */
+const ECLATS = [
+  [4, 15, 3.4, 0.1, 260], [13, 8, 2.6, 0.55, 190], [24, 22, 4.2, 0.35, 330], [38, 10, 3, 0.8, 230],
+  [55, 13, 3.7, 0.2, 300], [71, 9, 2.8, 0.65, 210], [82, 19, 4, 0.45, 280], [94, 11, 3.2, 0.9, 240],
+];
+
 export function decor(): HTMLElement {
-  const gogo = el("span", "muscu-gogo", "ゴゴゴ");
+  const gogo = el("span", "muscu-gogo");
   gogo.lang = "ja";
+  [..."ゴゴゴ"].forEach((k, i) => {
+    const lettre = el("i", undefined, k);
+    lettre.style.setProperty("--i", String(i));
+    gogo.append(lettre);
+  });
+  const eclats = el("span", "muscu-eclats");
+  for (const [x, taille, duree, retard, haut] of ECLATS) {
+    const e = el("i");
+    e.style.cssText = `--x:${x}%;--t:${taille}px;--d:${duree}s;--r:${-retard};--h:${haut}px`;
+    eclats.append(e);
+  }
   const toji = image("/img/muscu/toji.webp", "", 674, 900, "muscu-toji");
   toji.loading = "eager";
-  const d = bloc("div", "muscu-decor", el("span", "muscu-lignes"), toji, gogo);
+  const d = bloc("div", "muscu-decor", el("span", "muscu-lignes"), eclats, toji, gogo);
   d.setAttribute("aria-hidden", "true");
+  // Hors de l'ecran, la planche s'arrete.
+  const io = new IntersectionObserver(([e]) => d.classList.toggle("dort", !e.isIntersecting));
+  io.observe(d);
+  surSortie(() => io.disconnect());
   return d;
 }
