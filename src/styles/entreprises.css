@@ -7,8 +7,8 @@
   --univers-espace: -.035em; --rayon: 2px;
 }
 [data-univers="auptimum-tp"] {
-  --fond: #e9eaec; --fond-2: #fff; --texte: #2a303a; --doux: #4b5360; --faible: #5d6572;
-  --bord: rgba(42, 48, 58, .22); --accent: #a02b44; --accent-clair: #a02b44; --sur-accent: #fff;
+  --fond: #e9ecf1; --fond-2: #fff; --texte: #16243a; --doux: #46505f; --faible: #596373;
+  --bord: rgba(22, 36, 58, .22); --accent: #173784; --accent-clair: #173784; --sur-accent: #fff;
   --univers-espace: -.035em; --rayon: 2px;
 }
 [data-univers="mcdonalds"] {
@@ -53,20 +53,21 @@ a.frise-barre:hover { text-decoration: underline; text-underline-offset: 4px; }
 .pro-titre img { width: min(100%, 420px); mix-blend-mode: multiply; }
 .pro-phrase { max-width: 15ch; margin-bottom: 24px; font: 800 clamp(40px, 7vw, 104px)/.98 var(--titre-font); font-stretch: 84%; letter-spacing: -.02em; text-wrap: balance; }
 .pro-ligne { max-width: 60ch; font-size: 18px; }
+.pro-ligne a { color: var(--accent-clair); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
 body[data-univers="ciffreo-bona"] .pro-tete { background: #eef6ef; }
 /* L'arc du logo, en grand, coupe par le bord. */
 body[data-univers="ciffreo-bona"] .pro-tete::before, body[data-univers="ciffreo-bona"] .pro-tete::after { content: ""; position: absolute; border-radius: 50%; }
 body[data-univers="ciffreo-bona"] .pro-tete::before { right: -20vw; top: -9vw; width: 58vw; height: 58vw; border: 6vw solid #2fa344; }
 body[data-univers="ciffreo-bona"] .pro-tete::after { right: -11vw; top: 0; width: 40vw; height: 40vw; border: 2.2vw solid #c4161c; }
-body[data-univers="auptimum-tp"] .pro-tete { background: linear-gradient(115deg, #e9eaec 62%, #414955 62.1% 80%, #a02b44 80.1%); }
+body[data-univers="auptimum-tp"] .pro-tete { background: linear-gradient(115deg, #e9ecf1 62%, #515250 62.1% 80%, #173784 80.1%); }
 body[data-univers="mcdonalds"] .pro-tete { background: #c8102e; color: #fff; }
 body[data-univers="mcdonalds"] .pro-titre { color: #ffc72c; }
 @media (max-width: 820px) {
   body[data-univers="ciffreo-bona"] .pro-tete::before { top: auto; bottom: -40vw; right: -30vw; width: 64vw; height: 64vw; }
   body[data-univers="ciffreo-bona"] .pro-tete::after { display: none; }
   body[data-univers="ciffreo-bona"] .pro-ligne { max-width: 66vw; }
-  body[data-univers="auptimum-tp"] .pro-tete { background: #e9eaec; border-bottom: 14px solid #a02b44; }
+  body[data-univers="auptimum-tp"] .pro-tete { background: #e9ecf1; border-bottom: 14px solid #173784; }
 }
 
 .pro-corps { max-width: var(--large); margin: 0 auto; padding: clamp(34px, 5vw, 70px) var(--marge); }

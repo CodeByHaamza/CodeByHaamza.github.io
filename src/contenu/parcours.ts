@@ -21,6 +21,7 @@ export interface Entreprise {
   pile: string[];
   appris: Bi;
   logo?: { src: string; l: number; h: number };
+  site?: string;
 }
 
 export const ENTREPRISES: Entreprise[] = [
@@ -130,7 +131,8 @@ export const ENTREPRISES: Entreprise[] = [
       fr: "Travailler en direct avec un client, et traduire un besoin flou en quelque chose qui tourne.",
       en: "Working directly with a client, and turning a vague need into something that runs.",
     },
-    logo: { src: "/img/pro/auptimum.webp", l: 900, h: 188 },
+    logo: { src: "/img/pro/auptimum.webp", l: 900, h: 203 },
+    site: "auptimumtp.com",
   },
   {
     id: "mcdonalds",

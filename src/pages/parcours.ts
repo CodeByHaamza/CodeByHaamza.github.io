@@ -155,7 +155,7 @@ function auptimum(l: Langue): HTMLElement {
     ctx.clearRect(0, 0, w, h);
     const bx = w * 0.86;
     const by = h / 2;
-    ctx.fillStyle = "#414955";
+    ctx.fillStyle = "#515250";
     for (let s = 0; s < 8; s += 1) ctx.fillRect(0, h * (0.08 + s * 0.12) - 9 * dpr, 26 * dpr, 18 * dpr);
     for (const g of grains) {
       if (!calme()) g.p = (g.p + g.v * dt) % 1;
@@ -163,10 +163,10 @@ function auptimum(l: Langue): HTMLElement {
       const u = g.p * g.p * (3 - 2 * g.p);
       const x = 26 * dpr + (bx - 40 * dpr) * g.p;
       const y = y0 + (by + g.d * h - y0) * u;
-      ctx.fillStyle = u > 0.6 ? "#a02b44" : "#8a919c";
+      ctx.fillStyle = u > 0.6 ? "#173784" : "#8d939c";
       ctx.fillRect(x, y, 5 * dpr, 5 * dpr);
     }
-    ctx.fillStyle = "#a02b44";
+    ctx.fillStyle = "#173784";
     const r = Math.min(w * 0.07, 70 * dpr);
     for (let i = 2; i >= 0; i -= 1) {
       ctx.beginPath();
@@ -230,7 +230,8 @@ export function pageEntreprise(id: string, l: Langue): HTMLElement | null {
         titre,
         el("p", "pro-phrase", e.accroche[l]),
         bloc("p", "pro-ligne", el("strong", undefined, e.poste[l])),
-        el("p", "pro-ligne", `${e.lieu[l]}, ${e.periode[l]}`))),
+        el("p", "pro-ligne", `${e.lieu[l]}, ${e.periode[l]}`),
+        e.site ? bloc("p", "pro-ligne", lien(`https://${e.site}`, e.site)) : null)),
     bloc("div", "pro-corps",
       el("p", "pro-intro", e.intro[l]),
       faits,

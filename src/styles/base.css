@@ -223,39 +223,31 @@ main:focus { outline: none; }
 
 ::view-transition-old(root) { animation: .16s ease-in both sort; }
 ::view-transition-new(root) { animation: .34s var(--doux-depart) both entre; }
-/* D'une langue a l'autre (traduction.ts) : un rideau de lettres traverse
-   l'ecran. Le bord de la nouvelle page suit le milieu du rideau, les deux
-   avancent du meme pas. */
+/* D'une langue a l'autre (traduction.ts) : un drapeau traverse l'ecran. Le
+   bord de la nouvelle page suit le milieu du drapeau, les deux avancent du
+   meme pas : vite, plus lentement au milieu de l'ecran, puis vite. */
 .rideau {
-  --largeur: 152px;
   position: fixed;
   z-index: 200;
   inset: 0 auto 0 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  width: var(--largeur);
-  overflow: hidden;
-  background: var(--accent);
-  color: var(--sur-accent);
-  font: 700 27px/40px var(--titre-font);
-  text-align: center;
-  white-space: pre;
+  width: var(--rideau);
+  max-width: none;
+  height: 100vh;
   pointer-events: none;
   view-transition-name: rideau;
 }
-.rideau span:nth-child(2), .rideau span:nth-child(3) { opacity: .62; }
-.rideau strong { position: absolute; inset: 50% 0 auto; padding: 12px 0; transform: translateY(-50%); background: var(--texte); color: var(--fond); font: 800 84px/.9 var(--titre-font); font-stretch: 76%; }
-[data-traduit]::view-transition-old(root) { animation: .95s both reste; }
-[data-traduit]::view-transition-new(root) { animation: .95s cubic-bezier(.6, .05, .3, 1) both devoile-en; }
-[data-traduit]::view-transition-group(rideau) { animation: .95s cubic-bezier(.6, .05, .3, 1) both passe; }
+[data-traduit] { --passage: 1.35s cubic-bezier(.22, .62, .78, .38) both; }
+[data-traduit]::view-transition-old(root) { animation: 1.35s both reste; }
+[data-traduit]::view-transition-new(root) { animation: var(--passage) devoile-en; }
+[data-traduit]::view-transition-group(rideau) { animation: var(--passage) passe; }
 [data-traduit]::view-transition-new(rideau), [data-traduit]::view-transition-old(rideau) { animation: none; height: 100%; }
 [data-traduit="fr"]::view-transition-new(root) { animation-name: devoile-fr; }
 [data-traduit="fr"]::view-transition-group(rideau) { animation-name: repasse; }
 @keyframes reste { from, to { opacity: 1; } }
-@keyframes passe { from { transform: translateX(-152px); } to { transform: translateX(100vw); } }
-@keyframes repasse { from { transform: translateX(100vw); } to { transform: translateX(-152px); } }
-@keyframes devoile-en { from { clip-path: inset(0 calc(100% + 76px) 0 0); } to { clip-path: inset(0 -76px 0 0); } }
-@keyframes devoile-fr { from { clip-path: inset(0 0 0 calc(100% + 76px)); } to { clip-path: inset(0 0 0 -76px); } }
+@keyframes passe { from { transform: translateX(calc(var(--rideau) * -1)); } to { transform: translateX(100vw); } }
+@keyframes repasse { from { transform: translateX(100vw); } to { transform: translateX(calc(var(--rideau) * -1)); } }
+@keyframes devoile-en { from { clip-path: inset(0 calc(100% + var(--rideau) / 2) 0 0); } to { clip-path: inset(0 calc(var(--rideau) / -2) 0 0); } }
+@keyframes devoile-fr { from { clip-path: inset(0 0 0 calc(100% + var(--rideau) / 2)); } to { clip-path: inset(0 0 0 calc(var(--rideau) / -2)); } }
 
 @keyframes sort { to { opacity: 0; } }
 @keyframes entre { from { opacity: 0; transform: translateY(14px); } }

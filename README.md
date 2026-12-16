@@ -14,8 +14,8 @@ marche vraiment dans la page.
 | `/recruteur` | l'essentiel en 30 secondes, et le CV en deux langues |
 
 Le site est en français et en anglais. La **vue terminal** s'ouvre avec le
-bouton `>_` ou la touche `~` ; `exit` en ressort. D'une langue à l'autre, un
-rideau de lettres traverse l'écran, et l'icône de l'onglet prend les couleurs de
+bouton `>_` ou la touche `~` ; `exit` en ressort. D'une langue à l'autre, le
+drapeau traverse l'écran en flottant, et l'icône de l'onglet prend les couleurs de
 l'univers visité.
 
 ## Ce qui tourne dans les pages
