@@ -159,13 +159,13 @@ export const GOUTS: Record<Langue, string[]> = {
     "anime      Fullmetal Alchemist Brotherhood, L'Attaque des Titans",
     "jeux       Persona 5 Royal, Elden Ring, Bloodborne, Black Myth Wukong",
     "films      la trilogie Spider-Verse, sans discussion",
-    "étagère    environ 300 tomes, dont des exclusifs et des éditions limitées",
+    "étagère    290 tomes, 37 éditions, dont des exclusifs et des éditions limitées",
   ],
   en: [
     "manga      JoJo Part 7 (Steel Ball Run), Goodnight Punpun, Uzumaki",
     "anime      Fullmetal Alchemist Brotherhood, Attack on Titan",
     "games      Persona 5 Royal, Elden Ring, Bloodborne, Black Myth Wukong",
     "films      the Spider-Verse trilogy, no debate",
-    "shelf      about 300 volumes, including exclusives and limited editions",
+    "shelf      290 volumes, 37 editions, including exclusives and limited runs",
   ],
 };

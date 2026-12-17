@@ -1,10 +1,11 @@
 // La page « moi ». Tout ce qui bouge ici se manipule aussi : les tirages se
 // lancent, les logos tombent, l'etagere suit le doigt.
 
-import { A_PROPOS, CV, GOUTS, LANGUES, MATERIEL, PILE, type Langue } from "../contenu/donnees";
+import { A_PROPOS, CV, LANGUES, MATERIEL, PILE, type Langue } from "../contenu/donnees";
 import { bloc, boucle, calme, chaque, dire, el, image, lien, puces, reveler } from "../ui";
 import { brancherChute } from "./moi-chute";
 import { etagere } from "./moi-etagere";
+import { credits, mur, pellicule, vitrine } from "./moi-gouts";
 import { tirages } from "./moi-tirages";
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -165,12 +166,6 @@ export function pageMoi(l: Langue): HTMLElement {
   const pile = el("div", "moi-pile");
   for (const c of PILE) pile.append(bloc("div", "", el("h3", undefined, c.cat[l]), puces(c.items, "autocollants")));
 
-  const gouts = el("dl", "lignes");
-  GOUTS[l].forEach((g, rang) => {
-    const i = g.indexOf("  ");
-    gouts.append(reveler(bloc("div", "", el("dt", undefined, g.slice(0, i).trim()), el("dd", undefined, g.slice(i).trim())), rang));
-  });
-
   const langues = el("ul", "moi-langues");
   LANGUES.forEach((x, i) => {
     const mot = el("strong", undefined, BONJOURS[i].mot);
@@ -187,13 +182,13 @@ export function pageMoi(l: Langue): HTMLElement {
       pile),
     bloc("section", "section",
       el("h2", undefined, dire(l, "Loin du code", "Away from the code")),
-      etagere(l),
-      bloc("div", "duo moi-gouts", gouts,
-        bloc("figure", "moi-tusk",
-          image("/img/tusk.gif", "Tusk, Steel Ball Run", 220, 220),
-          el("figcaption", undefined, dire(l,
-            "Tusk Act 4. Steel Ball Run est la meilleure partie, pas de débat.",
-            "Tusk Act 4. Steel Ball Run is the best part, no debate."))))),
+      etagere(l), mur(l),
+      bloc("figure", "moi-tusk",
+        image("/img/tusk.gif", "Tusk, Steel Ball Run", 220, 220),
+        el("figcaption", undefined, dire(l,
+          "Tusk Act 4. Steel Ball Run est la meilleure partie, pas de débat.",
+          "Tusk Act 4. Steel Ball Run is the best part, no debate."))),
+      pellicule(l), vitrine(l), credits(l)),
     bureau(l),
     bloc("section", "section", el("h2", undefined, dire(l, "Je parle", "I speak")), langues));
 }
