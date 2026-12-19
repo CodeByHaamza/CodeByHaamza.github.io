@@ -22,7 +22,7 @@ SEULS = set(sys.argv[1:])
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
 SORTIE = PUBLIC / "apercus"
 PROJETS = [
-    "personadle", "grimoire", "maison", "scubanion", "viscocrowd", "kagami",
+    "personadle", "case-39", "grimoire", "maison", "scubanion", "viscocrowd", "kagami",
     "jojo-arena", "tecoutes-ca", "five-nights-at-fabron", "persona-grub-themes",
     "eniv", "flowstation-erp", "socialflow", "e-library", "jeu-de-la-vie",
     "zipguard", "suivi-muscu", "bot-personadle",
@@ -47,6 +47,8 @@ PROJET = COMMUN + """
   [data-univers="e-library"] .nom { left: 148px; bottom: 52px; }
   [data-univers="suivi-muscu"] .nom { padding: 8px 12px; margin-left: -12px; background: #fff; }
   [data-univers="bot-personadle"] .nom { left: 108px; }
+  .n39-marche { display: none; }
+  .n39-debout { opacity: 1 !important; }
   .zip-caisse i { opacity: 1 !important; }
   .zip-caisse { transform: scale(1.04, 1.1) !important; border-radius: 40px; }
   .nom { position: absolute; left: 48px; bottom: 34px; z-index: 5; font: 700 26px/1 var(--titre-font); }

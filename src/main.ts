@@ -32,6 +32,7 @@ import "./styles/contact.css";
 import "./styles/univers.css";
 import "./styles/signatures.css";
 import "./styles/fiches.css";
+import "./styles/case39.css";
 import "./styles/entreprises.css";
 import "./styles/recruteur.css";
 import "./styles/secrets.css";

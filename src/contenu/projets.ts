@@ -1,4 +1,4 @@
-// Les dix tomes, dans l'ordre de l'etagere, puis les autres projets
+// Les onze tomes, dans l'ordre de l'etagere, puis les autres projets
 // (fiches.ts). Un projet ajoute ici apparait sur l'accueil, dans la liste,
 // dans le terminal et dans les routes.
 
@@ -55,6 +55,51 @@ export const TOMES: Projet[] = [
     demo: "https://personadle.net",
     liens: [
       { nom: { fr: "Le Discord du jeu", en: "The game's Discord" }, url: "https://discord.gg/wpMdGGDp3y" },
+    ],
+  },
+  {
+    id: "case-39",
+    nom: "Case 39",
+    annee: "2026",
+    contexte: "perso",
+    domaine: "jeu",
+    pile: ["TypeScript", "Next.js 16", "React 19", "Python", "Docker", "Playwright", "Vitest", "GitHub Actions"],
+    accroche: {
+      fr: "Trois affaires, du fil rouge, et la pluie",
+      en: "Three cases, red thread, and the rain",
+    },
+    resume: {
+      fr: "Un jeu d'enquête en film noir, en 1934. On fouille, on laisse parler, on relie ce qui ne colle pas, et on n'accuse qu'une fois.",
+      en: "A film noir investigation game, set in 1934. Search, let people talk, tie what does not fit, and accuse only once.",
+    },
+    faits: [
+      { v: "3", n: { fr: "affaires, qui s'enchaînent selon la fin de la précédente", en: "cases, each one opening on how you closed the last" } },
+      { v: "6", n: { fr: "langues, jusqu'aux lettres et aux reçus à examiner", en: "languages, down to the letters and receipts you examine" } },
+      { v: "2 000+", n: { fr: "tests, dont 170 qui jouent dans un vrai navigateur", en: "tests, 170 of which play in a real browser" } },
+      { v: "0", n: { fr: "base de données : une partie est la liste signée de tes gestes", en: "databases: a game is the signed list of your moves" } },
+    ],
+    etude: {
+      probleme: {
+        fr: "Dans beaucoup de jeux d'enquête, on clique sur tout jusqu'à ce que l'histoire avance. Je voulais l'inverse : un jeu où c'est toi qui trouves le mensonge, et où tu peux te tromper jusqu'au bout.",
+        en: "In many detective games you click on everything until the story moves on. I wanted the opposite: a game where you find the lie yourself, and where you can be wrong to the very end.",
+      },
+      approche: {
+        fr: "Une contradiction, c'est deux cartes et une raison. Elles se présentent par trois, et le jeu ne dit pas laquelle est fausse. Autour, on marche dans les lieux à la souris, on interroge, on relève des empreintes. Les décors, les visages, les bruits et le jazz sont dessinés ou joués par du code.",
+        en: "A contradiction is two cards and a reason. You hand them in by three, and the game will not say which one is wrong. Around that, you walk through the places with the mouse, question people and lift fingerprints. The scenery, the faces, the noises and the jazz are all drawn or played by code.",
+      },
+      difficile: {
+        fr: "Être juste. Refuser un fil qui se défend, c'est perdre le joueur. Alors un vérificateur essaie toutes les paires, un graphe Neo4j cherche les contradictions de son côté, et des milliers de joueurs imaginaires jouent avant chaque changement de règle. L'autre moitié du travail : que F12 ne montre jamais une carte pas encore trouvée.",
+        en: "Being fair. Refuse a thread that holds, and you lose the player. So a checker tries every pair, a Neo4j graph hunts for contradictions on its own, and thousands of imaginary players go through the game before any rule changes. The other half of the job: F12 must never show a card you have not found yet.",
+      },
+      preuve: {
+        fr: "Les trois affaires sont finies, en six langues. Le jeu n'est pas hébergé : le code est public, et il se lance chez toi avec une commande, ou dans un Codespace.",
+        en: "All three cases are finished, in six languages. The game is not hosted: the code is public, and it runs at home with one command, or in a Codespace.",
+      },
+    },
+    couverture: "/img/case-39/couverture.webp",
+    code: "https://github.com/CodeByHaamza/case-39",
+    liens: [
+      { nom: { fr: "Jouer dans un Codespace", en: "Play in a Codespace" }, url: "https://codespaces.new/CodeByHaamza/case-39" },
     ],
   },
   {

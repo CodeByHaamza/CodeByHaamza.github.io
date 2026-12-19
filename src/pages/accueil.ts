@@ -185,7 +185,7 @@ export function pageAccueil(l: Langue): HTMLElement {
             "Work-study full-stack developer, in Nice. I build games, translations and tools, and I keep them alive.")),
           actions))),
     bloc("section", "rayon",
-      el("h2", "cache", dire(l, "Les dix projets", "The ten projects")),
+      el("h2", "cache", dire(l, "Les onze projets", "The eleven projects")),
       etagere(l)),
     vitrine(l, "maison",
       dire(l, "Mon serveur a 45 voix", "My server has 45 voices"),

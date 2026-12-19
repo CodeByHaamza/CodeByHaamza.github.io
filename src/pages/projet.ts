@@ -3,6 +3,7 @@
 
 import type { Contexte, Bi, Langue, Projet } from "../contenu/donnees";
 import { PROJETS, trouver } from "../contenu/projets";
+import * as case39 from "../univers/case39";
 import * as elibrary from "../univers/elibrary";
 import * as eniv from "../univers/eniv";
 import * as fabron from "../univers/fabron";
@@ -33,6 +34,7 @@ interface Univers {
 
 const UNIVERS: Record<string, Univers> = {
   personadle,
+  "case-39": case39,
   grimoire,
   maison,
   scubanion,
