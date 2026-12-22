@@ -1,13 +1,13 @@
 # codebyhaamza.github.io
 
 Mon portfolio. Un site, plusieurs univers : l'accueil est une étagère, et
-chacun des dix-neuf projets a ses couleurs, ses lettres et un morceau qui
+chacun des vingt projets a ses couleurs, ses lettres et un morceau qui
 marche vraiment dans la page.
 
 | Adresse | |
 |---|---|
 | `/` | l'étagère, quatre projets en mouvement, le travail, les équipes, les chiffres |
-| `/projets`, `/projets/:id` | dix-neuf projets, dix-neuf univers |
+| `/projets`, `/projets/:id` | vingt projets, vingt univers |
 | `/parcours`, `/parcours/:id` | une page par entreprise, à ses couleurs |
 | `/equipes` | ce que j'ai fait dans les organisations, dépôt par dépôt |
 | `/moi`, `/contact` | |

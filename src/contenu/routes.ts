@@ -22,8 +22,8 @@ export const ROUTES: Route[] = [
     chemin: "/",
     titre: { fr: "Hamza Karrouchi, développeur full-stack", en: "Hamza Karrouchi, full-stack developer" },
     description: {
-      fr: "Développeur full-stack en alternance à Nice. Un jeu quotidien, des traductions de jeux Persona, un serveur qui parle, une foule simulée : dix-neuf projets, chacun son univers.",
-      en: "Work-study full-stack developer in Nice. A daily game, Persona fan translations, a talking server, a simulated crowd: nineteen projects, each its own world.",
+      fr: "Développeur full-stack en alternance à Nice. Un jeu quotidien, des traductions de jeux Persona, un serveur qui parle, une foule simulée : vingt projets, chacun son univers.",
+      en: "Work-study full-stack developer in Nice. A daily game, Persona fan translations, a talking server, a simulated crowd: twenty projects, each its own world.",
     },
     apercu: "accueil",
   },

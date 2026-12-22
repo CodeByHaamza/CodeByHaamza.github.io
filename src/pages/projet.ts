@@ -3,6 +3,7 @@
 
 import type { Contexte, Bi, Langue, Projet } from "../contenu/donnees";
 import { PROJETS, trouver } from "../contenu/projets";
+import * as blockbeast from "../univers/blockbeast";
 import * as case39 from "../univers/case39";
 import * as elibrary from "../univers/elibrary";
 import * as eniv from "../univers/eniv";
@@ -44,6 +45,7 @@ const UNIVERS: Record<string, Univers> = {
   "tecoutes-ca": tecoutes,
   "five-nights-at-fabron": fabron,
   "persona-grub-themes": grub,
+  blockbeast,
   eniv,
   "flowstation-erp": flowstation,
   socialflow,

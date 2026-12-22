@@ -1,0 +1,147 @@
+/* ------------------------------------------------- BlockBeast
+   Aubergine et or, comme dans le jeu, et la couleur de chaque rarete (--r).
+   Les cartes se mesurent en cqw : leur largeur (--l) suffit a tout regler. */
+[data-univers="blockbeast"] {
+  --fond: #17112b; --fond-2: #221a3e; --texte: #f5f0ff; --doux: #c9c0e6; --faible: #ada3cf;
+  --bord: rgba(245, 240, 255, .17); --accent: #ffc93c; --accent-clair: #ffd970; --sur-accent: #17112b;
+  --univers-font: "Lilita One", "Arial Black", sans-serif; --univers-graisse: 400; --univers-espace: 0; --rayon: 12px;
+}
+body[data-univers="blockbeast"] .u-tete { background: linear-gradient(180deg, #45215a, #8a3350 74%, #2a1638 74.2%, #17112b); }
+body[data-univers="blockbeast"] .u-tete-inner { min-height: min(680px, 78vh); display: flex; flex-direction: column; justify-content: center; }
+body[data-univers="blockbeast"] .u-titre { color: #ffc93c; font-size: clamp(50px, 8.6vw, 128px); }
+body[data-univers="blockbeast"] :is(.u-accroche, .u-resume) { max-width: 24ch; }
+body[data-univers="blockbeast"] .u-resume { max-width: 38ch; }
+body[data-univers="blockbeast"] .u-meta { color: #f5f0ff; }
+body[data-univers="blockbeast"] .u-tete .btn:not(.btn-plein, :hover) { border-color: #f5f0ff; background: rgba(23, 17, 43, .6); }
+
+/* ------------------------------------------------- une carte */
+.bb-carte { display: block; flex: none; width: var(--l, 180px); aspect-ratio: 200 / 266; container-type: inline-size; perspective: 900px; color: #f5f0ff; text-align: left; }
+.bb-tourne { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, 1.3, .5, 1); }
+.bb-carte.cachee .bb-tourne { transform: rotateY(180deg); }
+.bb-face, .bb-dos { position: absolute; inset: 0; overflow: hidden; border: 1.5cqw solid var(--r); border-radius: 7cqw; backface-visibility: hidden; }
+.bb-face { display: flex; flex-direction: column; gap: 2.4cqw; padding: 4cqw; background: linear-gradient(180deg, color-mix(in srgb, var(--r) 34%, #221a3e), #221a3e 62%); }
+.bb-nom { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; height: 12cqw; }
+.bb-nom b { font: 400 8.6cqw/1.05 "Lilita One", sans-serif; }
+.bb-nom b.long { font-size: 7cqw; }
+.bb-badge { display: grid; flex: none; place-items: center; width: 12.5cqw; height: 12.5cqw; border-radius: 50%; }
+.bb-badge svg { width: 60%; }
+.bb-face img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 4cqw; }
+.bb-rarete { color: color-mix(in srgb, var(--r) 72%, #fff); font: 800 7cqw/1 "Barlow Condensed", sans-serif; text-align: center; }
+.bb-valeurs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw 0; padding: 0 9cqw; }
+.bb-valeurs > span { display: flex; align-items: center; gap: 3cqw; font: 800 9cqw/1 "Barlow Condensed", sans-serif; }
+.bb-valeurs svg { width: 7.5cqw; }
+.bb-dos { display: grid; place-items: center; border-color: #ffc93c; background: radial-gradient(#4c2a86, #2c1a57); color: #ffc93c; transform: rotateY(180deg); }
+.bb-dos svg { width: 34cqw; }
+/* Un reflet passe sur les cartes qui brillent. */
+:is(.bb-carte[data-rarete="3"], .bb-carte[data-rarete="4"], .bb-carte[data-rarete="5"]) .bb-face::after {
+  content: ""; position: absolute; inset: -30% 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(125, 252, 255, .25) 45%, rgba(255, 255, 255, .5) 50%, rgba(255, 156, 245, .25) 55%, transparent 62%);
+  transform: translateX(-100%); animation: bb-reflet 4.6s ease-in-out infinite;
+}
+@keyframes bb-reflet { 0%, 45% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+
+/* ------------------------------------------------- l'eventail */
+.bb-main { position: absolute; right: max(2vw, calc((100vw - var(--large)) / 2)); top: 0; bottom: 0; width: 46%; pointer-events: none; }
+.bb-main .bb-carte { --l: clamp(150px, 17vw, 250px); --pli: calc(var(--i) * 10deg); z-index: calc(3 - max(var(--i), -1 * var(--i))); position: absolute; left: calc(50% - var(--l) / 2); top: calc(50% - var(--l) * .62); transform-origin: 50% 190%; transform: rotate(var(--pli)); filter: drop-shadow(0 14px 18px rgba(10, 5, 25, .5)); }
+.bb-main.arrive .bb-carte { animation: bb-donne .8s calc((var(--i) + 2) * .11s) cubic-bezier(.2, 1.15, .4, 1) backwards; }
+.bb-main.arrive .bb-tourne { animation: bb-montre .7s calc(.75s + (var(--i) + 2) * .13s) cubic-bezier(.3, 1.2, .5, 1) backwards; }
+@keyframes bb-donne { from { transform: translateY(130%) rotate(0); } }
+@keyframes bb-montre { from { transform: rotateY(180deg); } }
+@media (max-width: 1000px) {
+  body[data-univers="blockbeast"] .u-tete-inner { min-height: 0; padding-bottom: 0; }
+  .bb-main { position: relative; right: auto; width: 100%; height: clamp(250px, 58vw, 420px); }
+  .bb-main .bb-carte { --l: clamp(122px, 29vw, 210px); top: 30px; }
+}
+
+/* ------------------------------------------------- la table */
+.bb-table { position: relative; display: flex; flex-direction: column; align-items: center; margin-bottom: clamp(48px, 7vw, 96px); padding: 0 16px 26px; overflow: hidden; border-radius: 20px; background: radial-gradient(75% 90% at 50% 42%, #45297c, #0f0820); }
+.bb-table:has([data-scene="combat"]) { background: linear-gradient(180deg, #45215a, #8a3350 57%, #2a1638 57.2%, #120a24); }
+.bb-plateau { position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 40px); width: 100%; min-height: clamp(360px, 46vw, 500px); padding-top: 26px; }
+.bb-mot { min-height: 3.2em; max-width: 60ch; font-size: 18px; line-height: 1.5; text-align: center; text-wrap: balance; }
+.bb-actions { justify-content: center; min-height: 50px; }
+.bb-son { position: absolute; top: 14px; right: 14px; min-height: 40px; padding: 6px 14px; border: 0; border-radius: 99px; background: rgba(15, 8, 32, .62); color: #f5f0ff; font: 600 14.5px/1.2 var(--corps-font); cursor: pointer; }
+.bb-son:is(:hover, .ouvert) { background: #ffc93c; color: #17112b; }
+
+.bb-sachet { --r: #ffc93c; position: relative; width: clamp(180px, 21vw, 230px); aspect-ratio: 5 / 7.4; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .45)); transition: transform .25s var(--doux-depart); }
+.bb-sachet:not(:disabled):hover { transform: translateY(-8px) rotate(-2deg); }
+.bb-corps { position: absolute; inset: 9% 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: linear-gradient(118deg, transparent 46%, rgba(255, 255, 255, .13) 46.2% 63%, transparent 63.2%), linear-gradient(155deg, #ff7a3c, #d42e76 48%, #5b2bb5); clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%); }
+.bb-corps svg { width: 40%; color: #ffe6a3; }
+.bb-corps b { font: 400 29px/1.2 "Lilita One", sans-serif; }
+.bb-corps small { font-size: 13px; }
+.bb-bande { position: absolute; inset: 0 0 90%; background: #ffb13c; clip-path: polygon(0 30%, 5% 0, 10% 30%, 15% 0, 20% 30%, 25% 0, 30% 30%, 35% 0, 40% 30%, 45% 0, 50% 30%, 55% 0, 60% 30%, 65% 0, 70% 30%, 75% 0, 80% 30%, 85% 0, 90% 30%, 95% 0, 100% 30%, 100% 100%, 0 100%); }
+.bb-sachet.secoue { animation: bb-secoue .31s linear 4; filter: drop-shadow(0 0 30px var(--r)); }
+@keyframes bb-secoue { 0%, 100% { transform: none; } 25% { transform: translate(-5px, 2px) rotate(-4deg); } 75% { transform: translate(5px, -2px) rotate(4deg) scale(1.03); } }
+.bb-sachet.ouvert { filter: drop-shadow(0 0 44px var(--r)); }
+.bb-sachet.ouvert::before { content: ""; position: absolute; left: 50%; top: 9%; width: 60px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#fff, var(--r) 40%, transparent 70%); transform: translate(-50%, -50%); animation: bb-lumiere .66s ease-in forwards; }
+.bb-sachet.ouvert .bb-bande { animation: bb-arrache .6s ease-out forwards; }
+.bb-sachet.ouvert .bb-corps { animation: bb-tombe .6s .16s ease-in forwards; }
+@keyframes bb-lumiere { to { transform: translate(-50%, -50%) scale(24); opacity: 0; } }
+@keyframes bb-arrache { to { transform: translate(110%, -230px) rotate(75deg); opacity: 0; } }
+@keyframes bb-tombe { to { transform: translateY(70%); opacity: 0; } }
+
+.bb-place { position: relative; padding: 0; border: 0; border-radius: 14px; background: none; cursor: pointer; transition: transform .25s var(--doux-depart); }
+.bb-place:disabled { cursor: default; }
+.bb-place:not(:disabled):hover { transform: translateY(-9px); }
+.bb-place .bb-carte { --l: clamp(98px, 20vw, 220px); }
+.bb-eclats { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.bb-eclats::before { content: ""; position: absolute; left: 50%; top: 50%; width: 100px; margin: -50px; aspect-ratio: 1; border: 7px solid var(--r); border-radius: 50%; animation: bb-onde .8s ease-out forwards; }
+.bb-eclats i { position: absolute; left: 50%; top: 50%; width: 9px; aspect-ratio: 1; background: var(--r); border-radius: 2px; animation: bb-eclat 1.2s cubic-bezier(.1, .8, .4, 1) forwards; }
+@keyframes bb-onde { from { transform: scale(.4); } to { transform: scale(3.4); opacity: 0; } }
+@keyframes bb-eclat { to { transform: translate(var(--x), var(--y)) rotate(260deg); opacity: 0; } }
+
+/* ------------------------------------------------- le combat */
+.bb-camp { display: grid; justify-items: center; gap: 9px; }
+.bb-qui { font: 400 21px/1.2 "Lilita One", sans-serif; }
+.bb-qui.moi { color: #ffc93c; }
+.bb-banc { display: flex; gap: 7px; }
+.bb-banc li { width: clamp(38px, 5vw, 58px); overflow: hidden; border: 2px solid transparent; border-radius: 7px; }
+.bb-banc img { display: block; width: 100%; height: auto; }
+.bb-banc .joue { border-color: #ffc93c; }
+.bb-banc .sorti { opacity: .4; filter: grayscale(1); }
+.bb-active { position: relative; display: block; }
+.bb-active .bb-carte { --l: clamp(122px, 19vw, 208px); transition: transform .4s ease-in, opacity .4s ease-in, filter .3s; }
+.bb-active.ko .bb-carte { opacity: .32; filter: grayscale(1); transform: translateY(16px) rotate(-7deg); }
+.bb-degats { position: absolute; left: 50%; top: 26%; z-index: 3; color: #fff; font: 400 clamp(38px, 5vw, 56px)/1 "Lilita One", sans-serif; text-shadow: 0 3px 0 #b3203a, 0 0 14px #ff5d6c; animation: bb-degats .9s ease-out both; }
+.bb-degats.critique { color: #ffd34d; font-size: clamp(50px, 7vw, 78px); }
+@keyframes bb-degats { 0%, 22% { opacity: 0; transform: translate(-50%, 20px) scale(.4); } 40% { opacity: 1; transform: translate(-50%, 0) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -64px); } }
+.bb-jauge { display: block; width: clamp(122px, 19vw, 208px); height: 11px; overflow: hidden; border-radius: 9px; background: rgba(15, 8, 32, .75); }
+.bb-jauge i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff5d6c, #ffc93c 45%, #4fd18b) 0 0 / clamp(122px, 19vw, 208px) 100%; transition: width .4s .2s ease-out; }
+.bb-pv { font: 800 18px/1 "Barlow Condensed", sans-serif; font-variant-numeric: tabular-nums; }
+.bb-vs { font: 400 clamp(26px, 4.6vw, 54px)/1 "Lilita One", sans-serif; color: #ffc93c; }
+.bb-verdict { position: absolute; left: -16px; right: -16px; top: 56%; z-index: 4; padding: 18px; background: rgba(15, 8, 32, .9); font: 400 clamp(44px, 7vw, 82px)/1 "Lilita One", sans-serif; text-align: center; transform: translateY(-50%); }
+.bb-verdict.gagne { color: #ffc93c; }
+.bb-verdict.perdu { color: #ff7c88; }
+
+/* ------------------------------------------------- la chaine */
+.bb-blocs { --maillon: 38px; display: flex; gap: var(--maillon); padding: 4px 4px 20px; overflow-x: auto; scrollbar-color: #6a57b0 transparent; }
+.bb-bloc { position: relative; display: flex; flex: 0 0 272px; flex-direction: column; gap: 9px; padding: 16px; border: 2px solid #43377a; border-radius: 16px; background: #221a3e; }
+.bb-bloc + .bb-bloc::before { content: ""; position: absolute; right: calc(100% + 2px); top: 52px; width: var(--maillon); height: 12px; background: radial-gradient(9px 6px at 50% 50%, transparent 58%, #ffc93c 62% 96%, transparent) 0 0 / 19px 12px; }
+.bb-bloc-nom { display: flex; align-items: center; gap: 9px; font: 400 21px/1.2 "Lilita One", sans-serif; }
+.bb-bloc-nom svg { width: 22px; color: #ffc93c; }
+.bb-bloc-quoi { min-height: 2.8em; line-height: 1.4; }
+.bb-contenu { width: 100%; padding: 9px 10px; border: 1px solid #5a4b9a; border-radius: 9px; background: #130d26; color: #e4dcff; font: 400 12.5px/1.5 var(--mono-font); resize: vertical; overflow-wrap: anywhere; }
+.bb-bloc dl { display: grid; gap: 3px; font-size: 14.5px; }
+.bb-bloc dl div { display: flex; justify-content: space-between; gap: 8px; }
+.bb-bloc dt { color: #ada3cf; }
+.bb-bloc dd { font: 400 12.5px/1.8 var(--mono-font); }
+.bb-bloc-etat { margin-top: auto; color: #6fe0a3; font-weight: 600; font-size: 15.5px; }
+.bb-bloc.casse { border-color: #ff5d6c; background: #3a1530; }
+.bb-bloc.casse .bb-bloc-nom svg, .bb-bloc.casse .bb-bloc-etat, .bb-bilan.casse { color: #ff8f9a; }
+.bb-bloc.casse + .bb-bloc::before { top: 60px; transform: rotate(24deg); filter: grayscale(1) brightness(.8); }
+.bb-pied { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-height: 52px; }
+.bb-pied [hidden] { display: none; }
+.bb-bilan { max-width: 62ch; color: #6fe0a3; font-size: 18px; font-weight: 600; }
+
+.bb-films { display: grid; gap: 28px; margin-top: 10px; }
+@media (min-width: 860px) { .bb-films { grid-template-columns: 1fr 1fr; } }
+.bb-films video { display: block; width: 100%; height: auto; border-radius: 14px; }
+.bb-lire { margin-top: 18px; }
+@media (max-width: 620px) {
+  .bb-table { margin-inline: calc(var(--marge) * -1); border-radius: 0; padding-inline: 10px; }
+  .bb-plateau { padding-top: 62px; min-height: 400px; }
+  .bb-verdict { left: -10px; right: -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-tourne, .bb-place, .bb-sachet, .bb-jauge i, .bb-active .bb-carte { transition: none; }
+  .bb-carte .bb-face::after, .bb-sachet { animation: none !important; }
+}

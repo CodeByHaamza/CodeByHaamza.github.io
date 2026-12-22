@@ -24,7 +24,7 @@ SORTIE = PUBLIC / "apercus"
 PROJETS = [
     "personadle", "case-39", "grimoire", "maison", "scubanion", "viscocrowd", "kagami",
     "jojo-arena", "tecoutes-ca", "five-nights-at-fabron", "persona-grub-themes",
-    "eniv", "flowstation-erp", "socialflow", "e-library", "jeu-de-la-vie",
+    "blockbeast", "eniv", "flowstation-erp", "socialflow", "e-library", "jeu-de-la-vie",
     "zipguard", "suivi-muscu", "bot-personadle",
 ]
 
@@ -101,6 +101,7 @@ def discuter(page) -> None:
 
 
 CARTES = {
+    "blockbeast": ("blockbeast", ENTETE + ".u-tete { border: 0; background: radial-gradient(75% 90% at 50% 42%, #45297c, #0f0820) !important; } .bb-main { inset: 0; width: auto; height: auto; } .bb-main .bb-carte { --l: 300px; top: 130px; }", None),
     "flowstation-erp": ("flowstation", CARTE + ".station-journal, .station-quai { display: none; } .station-sol { grid-template-columns: 420px 1fr; gap: 50px; } .cuve-corps { min-height: 470px; } .pompe { align-self: center; gap: 22px; padding: 26px; }", pomper),
     "socialflow": ("socialflow", CARTE + ".flux-chat { height: 630px; }", discuter),
     "e-library": ("e-library", CARTE + ".signature { padding: 0; align-content: start; } .biblio-barre { display: none; } .biblio-bas { min-height: 460px; }",

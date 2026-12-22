@@ -5,6 +5,52 @@ import type { Projet } from "./donnees.ts";
 
 export const FICHES: Projet[] = [
   {
+    id: "blockbeast",
+    nom: "BlockBeast",
+    annee: "2025 - 2026",
+    contexte: "universite",
+    domaine: "jeu",
+    pile: ["C11", "Java 21", "PostgreSQL 17", "Docker", "GitHub Actions", "pytest"],
+    accroche: { fr: "Des cartes, et la preuve de chaque combat", en: "Trading cards, and proof of every battle" },
+    resume: {
+      fr: "Un jeu de cartes à collectionner en réseau. Chaque booster et chaque combat s'écrit dans une chaîne de blocs que tout joueur peut vérifier.",
+      en: "An online trading card game. Every booster and every battle is written to a blockchain that any player can check.",
+    },
+    role: {
+      fr: "Projet de 2e année, à quatre. J'étais chef de projet et je travaillais sur le serveur en C. En décembre 2026, je l'ai repris pour cette version : règles, interface, dessins, tests et documentation.",
+      en: "A four-person second-year project. I was project lead and worked on the C server. In December 2026 I took it up again for this version: rules, interface, artwork, tests and documentation.",
+    },
+    equipe: ["Corbover", "Lucas B.", "Nino B."],
+    faits: [
+      { v: "52", n: { fr: "créatures dessinées en SVG", en: "creatures drawn in SVG" } },
+      { v: "4 096", n: { fr: "essais en moyenne pour sceller un bloc", en: "attempts on average to seal a block" } },
+      { v: "65", n: { fr: "tests joués contre un vrai serveur", en: "tests played against a real server" } },
+    ],
+    etude: {
+      probleme: {
+        fr: "Dans un jeu de cartes en ligne, il faut croire le serveur sur parole. Rien ne prouve qu'un tirage ou un combat n'a pas été retouché après coup.",
+        en: "In an online card game you have to take the server's word for it. Nothing proves that a draw or a battle was not edited afterwards.",
+      },
+      approche: {
+        fr: "Un serveur en C qui écrit chaque action et son bloc dans la même transaction, un client JavaFX qui recalcule les empreintes de son côté, et un client pour le terminal.",
+        en: "A C server that writes each action and its block in the same transaction, a JavaFX client that recomputes the hashes on its side, and a client for the terminal.",
+      },
+      difficile: {
+        fr: "Faire tenir ensemble des joueurs simultanés et une chaîne sans fourche. Une carte promise à deux personnes ne doit partir qu'une fois, même si les deux acceptent en même temps.",
+        en: "Combining simultaneous players with a chain that never forks. A card promised to two people must leave only once, even when both accept at the same time.",
+      },
+      preuve: {
+        fr: "Code public, client à télécharger pour Windows, Linux et macOS, serveur à lancer avec Docker.",
+        en: "Public code, a client to download for Windows, Linux and macOS, and a server that starts with Docker.",
+      },
+    },
+    couverture: "/img/univ/blockbeast.webp",
+    code: "https://github.com/CodeByHaamza/blockbeast",
+    liens: [
+      { nom: { fr: "Télécharger", en: "Download" }, url: "https://github.com/CodeByHaamza/blockbeast/releases/latest" },
+    ],
+  },
+  {
     id: "eniv",
     nom: "ENIV",
     annee: "2026",
