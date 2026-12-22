@@ -116,6 +116,7 @@
 
 .tome[data-tome="personadle"] { --t-fond: #e60012; --t-texte: #fff; --t-font: Anton; --t-graisse: 400; --t-taille: 31px; --t-espace: .02em; }
 .tome[data-tome="case-39"] { --t-fond: #0c0b10; --t-texte: #ff4a52; --t-font: Anton; --t-graisse: 400; --t-taille: 33px; --t-espace: .03em; --t-cadre: 42% 60%; box-shadow: inset 0 0 0 1px #8f0c1e; }
+.tome[data-tome="my-config"] { --t-fond: #a6ff3d; --t-texte: #0a1002; --t-font: "Archivo Variable"; --t-graisse: 800; --t-taille: 27px; }
 .tome[data-tome="grimoire"] { --t-fond: #16110f; --t-texte: #f0d9b0; --t-font: "Shippori Mincho"; --t-graisse: 800; --t-taille: 25px; box-shadow: inset 0 0 0 1px #4a3524; }
 .tome[data-tome="maison"] { --t-fond: #d4a017; --t-texte: #140f02; --t-font: "Martian Mono Variable"; --t-graisse: 800; --t-taille: 22px; }
 .tome[data-tome="scubanion"] { --t-fond: #bfe3e8; --t-texte: #1e3a42; --t-font: "Baloo 2 Variable"; --t-graisse: 800; --t-taille: 30px; }

@@ -14,6 +14,7 @@ import * as jojo from "../univers/jojo";
 import * as kagami from "../univers/kagami";
 import * as maison from "../univers/maison";
 import * as muscu from "../univers/muscu";
+import * as myconfig from "../univers/myconfig";
 import * as personadle from "../univers/personadle";
 import * as scubanion from "../univers/scubanion";
 import * as socialflow from "../univers/socialflow";
@@ -36,6 +37,7 @@ interface Univers {
 const UNIVERS: Record<string, Univers> = {
   personadle,
   "case-39": case39,
+  "my-config": myconfig,
   grimoire,
   maison,
   scubanion,

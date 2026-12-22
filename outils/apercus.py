@@ -11,18 +11,19 @@ l'un des deux change :
 """
 
 import io
+import os
 import sys
 from pathlib import Path
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
-BASE = "http://localhost:5199"
+BASE = os.environ.get("BASE", "http://localhost:5199")
 SEULS = set(sys.argv[1:])
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
 SORTIE = PUBLIC / "apercus"
 PROJETS = [
-    "personadle", "case-39", "grimoire", "maison", "scubanion", "viscocrowd", "kagami",
+    "personadle", "case-39", "my-config", "grimoire", "maison", "scubanion", "viscocrowd", "kagami",
     "jojo-arena", "tecoutes-ca", "five-nights-at-fabron", "persona-grub-themes",
     "blockbeast", "eniv", "flowstation-erp", "socialflow", "e-library", "jeu-de-la-vie",
     "zipguard", "suivi-muscu", "bot-personadle",

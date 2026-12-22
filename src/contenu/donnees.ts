@@ -126,7 +126,7 @@ export const MATERIEL: { nom: Bi; v: Bi }[] = [
   },
   {
     nom: { fr: "écrans", en: "screens" },
-    v: { fr: "deux 27 pouces en 1440p", en: "two 27-inch 1440p" },
+    v: { fr: "deux 27 pouces en 4K", en: "two 27-inch 4K" },
   },
   {
     nom: { fr: "serveur", en: "server" },

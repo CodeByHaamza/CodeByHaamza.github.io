@@ -8,6 +8,7 @@ import { TOMES, trouver } from "../contenu/projets";
 import stats from "../../data/github.json";
 import { defile } from "../univers/maison";
 import { sequence } from "../univers/jojo";
+import { atelier } from "../univers/myconfig";
 import { compagnon } from "../univers/scubanion";
 import { simulation } from "../univers/viscocrowd";
 import { bloc, compteur, dire, el, image, lien, logo, reveler } from "../ui";
@@ -185,8 +186,12 @@ export function pageAccueil(l: Langue): HTMLElement {
             "Work-study full-stack developer, in Nice. I build games, translations and tools, and I keep them alive.")),
           actions))),
     bloc("section", "rayon",
-      el("h2", "cache", dire(l, "Les onze projets", "The eleven projects")),
+      el("h2", "cache", dire(l, "Les douze projets", "The twelve projects")),
       etagere(l)),
+    vitrine(l, "my-config",
+      dire(l, "Mon PC se démonte", "My PC comes apart"),
+      dire(l, "Chaque pièce est modélisée, à l'échelle. Prends-en une et tire dessus pour voir ce qu'il y a dedans.", "Every part is modelled, to scale. Grab one and pull to see what is inside."),
+      atelier(l, true)),
     vitrine(l, "maison",
       dire(l, "Mon serveur a 45 voix", "My server has 45 voices"),
       dire(l, "Chaque tâche de la maison a son personnage, et tous m'écrivent sur Discord.", "Every chore at home has its character, and they all write to me on Discord."),

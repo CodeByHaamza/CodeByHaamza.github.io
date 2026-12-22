@@ -1,4 +1,4 @@
-// Les onze tomes, dans l'ordre de l'etagere, puis les autres projets
+// Les douze tomes, dans l'ordre de l'etagere, puis les autres projets
 // (fiches.ts). Un projet ajoute ici apparait sur l'accueil, dans la liste,
 // dans le terminal et dans les routes.
 
@@ -101,6 +101,49 @@ export const TOMES: Projet[] = [
     liens: [
       { nom: { fr: "Jouer dans un Codespace", en: "Play in a Codespace" }, url: "https://codespaces.new/CodeByHaamza/case-39" },
     ],
+  },
+  {
+    id: "my-config",
+    nom: "My Config",
+    annee: "2026",
+    contexte: "perso",
+    domaine: "web",
+    pile: ["React 19", "Three.js", "JavaScript", "Blender", "Tailwind CSS", "Vite", "Vitest", "Playwright", "Docker", "GitHub Actions"],
+    accroche: {
+      fr: "Mon PC, démontable dans le navigateur",
+      en: "My PC, taken apart in the browser",
+    },
+    resume: {
+      fr: "Mon vrai PC en 3D : chaque pièce s'ouvre et s'explique. Autour, mes périphériques, neuf jeux dans leur univers et les outils que j'utilise tous les jours.",
+      en: "My actual PC in 3D: every part opens up and explains itself. Around it, my peripherals, nine games in their own worlds and the tools I use every day.",
+    },
+    faits: [
+      { v: "38", n: { fr: "pages, dont 32 avec une démo à essayer", en: "pages, 32 of them with a demo to try" } },
+      { v: "15", n: { fr: "modèles 3D, construits par script dans Blender", en: "3D models, built by script in Blender" } },
+      { v: "9", n: { fr: "mini-jeux inventés pour les pages de jeux", en: "mini-games invented for the game pages" } },
+      { v: "167", n: { fr: "tests, dont 79 dans un vrai navigateur", en: "tests, 79 of them in a real browser" } },
+    ],
+    etude: {
+      probleme: {
+        fr: "J'ai monté ce PC pièce par pièce, et une liste de références ne raconte rien à quelqu'un qui n'y connaît rien. Je voulais qu'on comprenne à quoi sert chaque morceau en jouant avec.",
+        en: "I built this PC part by part, and a list of references says nothing to someone who does not know hardware. I wanted people to understand what each piece does by playing with it.",
+      },
+      approche: {
+        fr: "Une seule scène 3D pour tout le site, et une couleur par page. En défilant, la pièce s'ouvre, montre ce qu'elle a dans le ventre, puis se referme. Ensuite viennent les démos : une course de chargement, un clavier qui répond au tien, un testeur de manette, un terminal qui visite le site.",
+        en: "A single 3D scene for the whole site, and one colour per page. As you scroll, the part opens, shows its insides, then closes again. Then come the demos: a loading race, a keyboard that answers yours, a controller tester, a terminal that browses the site.",
+      },
+      difficile: {
+        fr: "Les modèles. Ceux qu'on trouve en ligne étaient faux, trop lourds ou sous licence floue. Je les ai donc tous refaits avec des scripts Python, à partir des vraies dimensions. Le plus lourd, un clavier de 98 touches, pèse 282 Ko.",
+        en: "The models. The ones available online were wrong, too heavy or had unclear licences. So I rebuilt all of them with Python scripts, from the real dimensions. The heaviest, a 98-key keyboard, weighs 282 KB.",
+      },
+      preuve: {
+        fr: "En ligne et public. Chaque page est testée sur grand écran et sur téléphone avant de partir, et le site se met en ligne tout seul quand tout est vert.",
+        en: "Live and public. Every page is tested on a large screen and on a phone before it ships, and the site deploys itself once everything is green.",
+      },
+    },
+    couverture: "/img/my-config/couverture.webp",
+    code: "https://github.com/CodeByHaamza/My-Config",
+    demo: "https://codebyhaamza.github.io/My-Config/",
   },
   {
     id: "grimoire",

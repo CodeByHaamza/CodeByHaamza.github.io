@@ -11,7 +11,7 @@ const LOGOS: [debut: string, fichier: string][] = [
   ["react", "react.svg"], ["next.js", "nextjs.svg"], ["nestjs", "nestjs.svg"],
   ["typeorm", "typeorm.svg"], ["spring boot", "spring.svg"], ["laravel", "laravel.svg"],
   ["nuxt", "nuxt.svg"], ["vitest", "vitest.svg"], ["vite", "vite.svg"],
-  ["node.js", "nodejs.svg"], ["express", "express.svg"], ["three.js", "threejs.svg"],
+  ["node.js", "nodejs.svg"], ["express", "express.svg"], ["three.js", "threejs.svg"], ["blender", "blender.svg"], ["tailwind", "tailwindcss.svg"],
   ["capacitor", "capacitor.svg"], ["pwa", "pwa.svg"], ["jwt", "jwt.svg"],
   ["postgresql", "postgresql.svg"], ["mysql", "mysql.svg"], ["mariadb", "mariadb.svg"],
   ["redis", "redis.svg"], ["pandas", "pandas.svg"], ["numpy", "numpy.svg"],

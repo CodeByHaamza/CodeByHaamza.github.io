@@ -1,13 +1,13 @@
 # codebyhaamza.github.io
 
 Mon portfolio. Un site, plusieurs univers : l'accueil est une étagère, et
-chacun des vingt projets a ses couleurs, ses lettres et un morceau qui
+chacun des vingt et un projets a ses couleurs, ses lettres et un morceau qui
 marche vraiment dans la page.
 
 | Adresse | |
 |---|---|
-| `/` | l'étagère, quatre projets en mouvement, le travail, les équipes, les chiffres |
-| `/projets`, `/projets/:id` | vingt projets, vingt univers |
+| `/` | l'étagère, cinq projets en mouvement, le travail, les équipes, les chiffres |
+| `/projets`, `/projets/:id` | vingt et un projets, vingt et un univers |
 | `/parcours`, `/parcours/:id` | une page par entreprise, à ses couleurs |
 | `/equipes` | ce que j'ai fait dans les organisations, dépôt par dépôt |
 | `/moi`, `/contact` | |
@@ -21,6 +21,7 @@ l'univers visité.
 ## Ce qui tourne dans les pages
 
 - **PersonaDLE** : une partie du mode classique, avec les règles du jeu.
+- **My Config** : six pièces de mon PC, qu'on démonte en tirant dessus.
 - **Grimoire du Cœur** : la même réplique en anglais et en français, un trait à tirer.
 - **ViscoCrowd** : un vrai calcul du projet (cent personnes, 54 Ko), rejoué sur un canvas.
 - **Scubanion** : les quatre animaux et les seize objets de l'appli, à assembler.
