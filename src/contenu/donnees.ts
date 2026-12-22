@@ -15,6 +15,13 @@ export type Contexte = "perso" | "equipe" | "universite";
 export type Domaine =
   "web" | "jeu" | "traduction" | "systeme" | "science" | "mobile";
 
+export interface Vue {
+  src: string;
+  legende: Bi;
+  l: number;
+  h: number;
+}
+
 export interface Projet {
   id: string;
   nom: string;
@@ -35,7 +42,9 @@ export interface Projet {
   code?: string;
   demo?: string;
   liens?: { nom: Bi; url: string }[];
-  images?: { src: string; legende: Bi; l: number; h: number }[];
+  images?: Vue[];
+  /** L'application elle-meme, filmee puis photographiee. Un .mp4 a son affiche en .webp a cote. */
+  vrai?: { titre: Bi; vues: Vue[] };
 }
 
 export const A_PROPOS: Record<Langue, string[]> = {

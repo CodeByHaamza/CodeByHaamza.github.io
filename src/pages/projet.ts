@@ -1,7 +1,7 @@
 // La page d'un projet. La trame est la meme pour tous ; l'univers change
 // les couleurs, les lettres, la mise en page, et apporte sa signature.
 
-import type { Contexte, Bi, Langue, Projet } from "../contenu/donnees";
+import type { Contexte, Bi, Langue, Projet, Vue } from "../contenu/donnees";
 import { PROJETS, trouver } from "../contenu/projets";
 import * as blockbeast from "../univers/blockbeast";
 import * as case39 from "../univers/case39";
@@ -23,7 +23,7 @@ import * as vie from "../univers/vie";
 import * as viscocrowd from "../univers/viscocrowd";
 import * as zipguard from "../univers/zipguard";
 import { grub, tecoutes } from "../univers/divers";
-import { bloc, dire, el, image, lien, nombre, puces, reveler } from "../ui";
+import { bloc, dire, el, image, lien, nombre, puces, reveler, video } from "../ui";
 
 interface Univers {
   signature(l: Langue): HTMLElement;
@@ -105,6 +105,14 @@ function tete(p: Projet, l: Langue): HTMLElement {
     UNIVERS[p.id].decor?.(l));
 }
 
+function vue(v: Vue, l: Langue): HTMLElement {
+  const legende = v.legende[l];
+  const media = v.src.endsWith(".mp4")
+    ? video(v.src, legende, v.l, v.h, v.src.replace(/mp4$/, "webp"))
+    : image(v.src, legende, v.l, v.h);
+  return bloc("figure", "", media, el("figcaption", undefined, legende));
+}
+
 function faits(p: Projet, l: Langue): HTMLElement | null {
   if (!p.faits?.length) return null;
   const dl = el("dl", "u-faits");
@@ -170,14 +178,17 @@ export function pageProjet(id: string, l: Langue): HTMLElement | null {
   corps.append(u.signature(l));
   if (p.images) {
     const g = el("div", "fiche-images");
-    for (const i of p.images) {
-      g.append(bloc("figure", "", image(i.src, i.legende[l], i.l, i.h), el("figcaption", undefined, i.legende[l])));
-    }
+    for (const v of p.images) g.append(vue(v, l));
     corps.append(g);
   }
   const f = faits(p, l);
   if (f) corps.append(f);
   corps.append(etude(p, l));
+  if (p.vrai) {
+    corps.append(bloc("section", "galerie",
+      el("h2", undefined, p.vrai.titre[l]),
+      bloc("div", "vrai-vues", ...p.vrai.vues.map((v) => vue(v, l)))));
+  }
   if (u.galerie) corps.append(u.galerie(l));
   corps.append(equipe(p, l));
   art.append(corps, suivant(p, l));

@@ -1,6 +1,6 @@
 // FlowStation : la pompe de l'automate et la vraie regle du projet. Une cuve
 // a 20 % ou moins commande seule le plein, livre sept jours plus tard, et
-// jamais deux commandes a la fois (api/check_alertes_stock.php).
+// jamais deux commandes a la fois (src/livraisons.php).
 
 import type { Langue } from "../contenu/donnees";
 import { bloc, boucle, bouton, calme, dire, el } from "../ui";

@@ -474,8 +474,8 @@ export const TOMES: Projet[] = [
       en: "A horror game set in our own campus corridors: eleven cameras, two doors, and a server room heating up.",
     },
     role: {
-      fr: "Projet de 2e année à trois. J'ai fait les règles du jeu, l'équilibrage, l'ambiance sonore et la mise en conteneur. Nathan a construit le serveur et le moteur des créatures, Damien l'écran, les animations et la base.",
-      en: "A three-person second-year project. I built the game rules, the balancing, the sound design and the containers. Nathan built the server and the creature engine, Damien the screens, the animations and the database.",
+      fr: "Projet de 2e année à trois. J'ai fait les règles du jeu, l'équilibrage, l'ambiance sonore et la mise en conteneur. Nathan a construit le serveur et le moteur des créatures, Damien l'écran, les animations et la base. En décembre 2026, je l'ai repris : triches fermées, commandes au clavier, tests et documentation.",
+      en: "A three-person second-year project. I built the game rules, the balancing, the sound design and the containers. Nathan built the server and the creature engine, Damien the screens, the animations and the database. In December 2026 I took it up again: cheats closed, keyboard controls, tests and documentation.",
     },
     equipe: ["Nathan L.", "Damien L."],
     faits: [
@@ -503,6 +503,15 @@ export const TOMES: Projet[] = [
     },
     couverture: "/img/fabron/desk_open_redbear_left.webp",
     code: "https://github.com/CodeByHaamza/five-nights-at-fabron",
+    vrai: {
+      titre: { fr: "Le vrai jeu", en: "The real game" },
+      vues: [
+        {
+          src: "/img/univ/fabron-film.mp4", l: 800, h: 450,
+          legende: { fr: "Une nuit dans le navigateur : les caméras, les portes, et ce qui s'approche", en: "A night in the browser: the cameras, the doors, and what comes closer" },
+        },
+      ],
+    },
   },
   {
     id: "persona-grub-themes",

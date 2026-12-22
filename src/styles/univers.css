@@ -41,6 +41,14 @@
 @media (min-width: 760px) { .fiche-images { grid-template-columns: 3.4fr 1fr; } }
 .fiche-images img { width: 100%; border-radius: var(--rayon); }
 
+/* L'application elle-meme : le film en grand, les captures dessous. */
+.vrai-vues { display: grid; gap: 26px 22px; align-items: start; margin-top: 14px; }
+.vrai-vues :is(img, video) { display: block; width: 100%; height: auto; border: 1px solid var(--bord); border-radius: var(--rayon); }
+@media (min-width: 760px) {
+  .vrai-vues { grid-template-columns: 1fr 1fr; }
+  .vrai-vues figure:first-child { grid-column: 1 / -1; }
+}
+
 /* ------------------------------------------------- PersonaDLE */
 [data-univers="personadle"] {
   --fond: #0d0405; --fond-2: #1f0a0c; --texte: #fff; --doux: #e3c9cb; --faible: #b8989b;

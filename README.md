@@ -56,7 +56,8 @@ au clavier comme dans un vieux jeu de combat.
 
 Ajouter un projet : une entrée dans `src/contenu/fiches.ts`, une pièce dans
 `src/univers/`, ses couleurs dans `fiches.css`. Il apparaît dans la liste, dans le
-terminal et dans le plan du site.
+terminal et dans le plan du site. Le champ `vrai` montre l'application elle-même :
+un film, puis des captures.
 
 ## Choix
 
