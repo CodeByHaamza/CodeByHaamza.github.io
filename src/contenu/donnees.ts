@@ -41,6 +41,8 @@ export interface Projet {
   couverture: string;
   code?: string;
   demo?: string;
+  /** La meme demo en anglais, quand elle existe. */
+  demoEn?: string;
   liens?: { nom: Bi; url: string }[];
   images?: Vue[];
   /** L'application elle-meme, filmee puis photographiee. Un .mp4 a son affiche en .webp a cote. */

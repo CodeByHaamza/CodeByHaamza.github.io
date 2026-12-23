@@ -67,7 +67,7 @@ export const CONTEXTES: Record<Contexte, Bi> = {
 function tete(p: Projet, l: Langue): HTMLElement {
   const actions = el("div", "actions");
   if (p.demo) {
-    actions.append(lien(p.demo, p.demo.startsWith("https://codebyhaamza")
+    actions.append(lien((l === "en" && p.demoEn) || p.demo, p.demo.startsWith("https://codebyhaamza")
       ? dire(l, "Essayer en ligne", "Try it online")
       : p.demo.replace(/^https:\/\//, ""), "btn btn-plein"));
   }

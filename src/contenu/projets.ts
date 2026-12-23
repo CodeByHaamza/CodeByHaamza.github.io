@@ -114,14 +114,14 @@ export const TOMES: Projet[] = [
       en: "My PC, taken apart in the browser",
     },
     resume: {
-      fr: "Mon vrai PC en 3D : chaque pièce s'ouvre et s'explique. Autour, mes périphériques, neuf jeux dans leur univers et les outils que j'utilise tous les jours.",
-      en: "My actual PC in 3D: every part opens up and explains itself. Around it, my peripherals, nine games in their own worlds and the tools I use every day.",
+      fr: "Mon vrai PC en 3D : chaque pièce s'ouvre et s'explique. Autour, mes périphériques, douze jeux dans leur univers et les outils que j'utilise tous les jours.",
+      en: "My actual PC in 3D: every part opens up and explains itself. Around it, my peripherals, twelve games in their own worlds and the tools I use every day.",
     },
     faits: [
-      { v: "38", n: { fr: "pages, dont 32 avec une démo à essayer", en: "pages, 32 of them with a demo to try" } },
+      { v: "41", n: { fr: "pages en français et en anglais, dont 35 avec une démo", en: "pages in English and French, 35 of them with a demo" } },
       { v: "15", n: { fr: "modèles 3D, construits par script dans Blender", en: "3D models, built by script in Blender" } },
-      { v: "9", n: { fr: "mini-jeux inventés pour les pages de jeux", en: "mini-games invented for the game pages" } },
-      { v: "167", n: { fr: "tests, dont 79 dans un vrai navigateur", en: "tests, 79 of them in a real browser" } },
+      { v: "12", n: { fr: "mini-jeux inventés pour les pages de jeux", en: "mini-games invented for the game pages" } },
+      { v: "272", n: { fr: "tests, dont 169 dans un vrai navigateur", en: "tests, 169 of them in a real browser" } },
     ],
     etude: {
       probleme: {
@@ -144,6 +144,7 @@ export const TOMES: Projet[] = [
     couverture: "/img/my-config/couverture.webp",
     code: "https://github.com/CodeByHaamza/My-Config",
     demo: "https://codebyhaamza.github.io/My-Config/",
+    demoEn: "https://codebyhaamza.github.io/My-Config/en/",
   },
   {
     id: "grimoire",

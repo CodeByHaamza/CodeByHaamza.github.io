@@ -6,7 +6,9 @@
 import type { Bi, Langue } from "../contenu/donnees";
 import { bloc, boucle, bouton, calme, dire, el, image, lien, tempsArrete } from "../ui";
 
-const SITE = "https://codebyhaamza.github.io/My-Config";
+/** Une page du site, dans la langue du portfolio. */
+const page = (l: Langue, adresse: string) =>
+  `https://codebyhaamza.github.io/My-Config/${l === "en" ? "en/" : ""}${adresse}/`;
 const IMAGES = 30;
 const L = 1000;
 const H = 660;
@@ -95,7 +97,7 @@ export function atelier(l: Langue, court = false): HTMLElement {
 
   const nom = el("strong", "mc-nom");
   const genre = el("span", "mc-genre");
-  const voir = lien(`${SITE}/`, "", "btn mc-voir");
+  const voir = lien(page(l, quelle.page), "", "btn mc-voir");
   const curseur = el("input", "mc-curseur");
   curseur.type = "range";
   curseur.min = "0";
@@ -137,7 +139,7 @@ export function atelier(l: Langue, court = false): HTMLElement {
     nom.textContent = x.nom;
     genre.textContent = x.genre[l];
     vue.toile.setAttribute("aria-label", dire(l, `${x.nom}, qui se démonte`, `${x.nom}, coming apart`));
-    voir.href = `${SITE}/${x.page}/`;
+    voir.href = page(l, x.page);
     voir.textContent = dire(l, "Voir sa page, en 3D", "See its page, in 3D");
     etabli.style.setProperty("--c", x.couleur);
     [...choix.children].forEach((b, i) => b.setAttribute("aria-pressed", String(PIECES[i] === x)));
@@ -236,6 +238,9 @@ const FAMILLES: { nom: Bi; pages: Page[] }[] = [
       g("jeux/bleach-rebirth-of-souls", "jeux", "Bleach Rebirth of Souls"),
       g("jeux/lethal-company", "jeux", "Lethal Company"),
       g("jeux/megabonk", "jeux", "Megabonk"),
+      g("jeux/red-dead-redemption-2", "jeux", "Red Dead Redemption 2"),
+      g("jeux/hollow-knight", "jeux", "Hollow Knight"),
+      g("jeux/undertale", "jeux", "Undertale"),
     ],
   },
   {
@@ -265,7 +270,7 @@ export function galerie(l: Langue): HTMLElement {
   for (const f of FAMILLES) {
     const ul = el("ul", "mc-pages");
     for (const x of f.pages) {
-      const a = lien(`${SITE}/${x.adresse}/`, x.nom[l]);
+      const a = lien(page(l, x.adresse), x.nom[l]);
       a.addEventListener("pointerenter", () => montrer(x));
       a.addEventListener("focus", () => montrer(x));
       ul.append(bloc("li", "", a));
