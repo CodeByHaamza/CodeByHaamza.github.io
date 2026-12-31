@@ -216,7 +216,7 @@ export const TOMES: Projet[] = [
     faits: [
       { v: "45", n: { fr: "personnages, pour 3 bots seulement", en: "characters, for only 3 bots" } },
       { v: "49", n: { fr: "commandes", en: "commands" } },
-      { v: "2 450+", n: { fr: "tests", en: "tests" } },
+      { v: "3 300+", n: { fr: "tests", en: "tests" } },
       { v: "0", n: { fr: "bibliothèque à l'exécution", en: "runtime libraries" } },
     ],
     etude: {

@@ -74,8 +74,8 @@ const A_OUVRIR: { id: string; pourquoi: Bi }[] = [
   {
     id: "maison",
     pourquoi: {
-      fr: "Mon serveur : 22 conteneurs surveillés par un bot. 2 450 tests.",
-      en: "My server: 22 containers watched by a bot. 2,450 tests.",
+      fr: "Mon serveur : 21 conteneurs surveillés par un bot. 3 300 tests.",
+      en: "My server: 21 containers watched by a bot. 3,300 tests.",
     },
   },
 ];
